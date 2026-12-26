@@ -55,6 +55,14 @@
     "date": "2013-06-30"
   },
   {
+    "id": "kids-campus-art",
+    "group": "academic",
+    "order": 8,
+    "title": { "en": "Annual art competition", "bn": "বার্ষিক চিত্রাঙ্কন প্রতিযোগিতা" },
+    "detail": { "en": "1st in 2013, 2nd in 2014 and 1st in 2015", "bn": "২০১৩ সালে ১ম, ২০১৪ সালে ২য় ও ২০১৫ সালে ১ম" },
+    "note": { "en": "Kids Campus School", "bn": "কিডস ক্যাম্পাস স্কুল" }
+  },
+  {
     "id": "ssmc-acting",
     "group": "cultural",
     "order": 1,
@@ -99,5 +107,75 @@
     "order": 5,
     "title": { "en": "BRICM Chemical Metrology Olympiad", "bn": "বিআরআইসিএম কেমিক্যাল মেট্রোলজি অলিম্পিয়াড" },
     "detail": { "en": "Took part in the first round", "bn": "প্রথম রাউন্ডে অংশগ্রহণ" }
+  },
+  {
+    "id": "retina-star",
+    "group": "coaching",
+    "order": 1,
+    "title": { "en": "Retina Star", "bn": "রেটিনা স্টার" },
+    "detail": { "en": "1st in Uttara zone, 34th overall", "bn": "উত্তরা জোনে ১ম, সামগ্রিকভাবে ৩৪তম" },
+    "note": { "en": "Retina", "bn": "রেটিনা" },
+    "date": "2024"
+  },
+  {
+    "id": "retina-biology-olympiad",
+    "group": "coaching",
+    "order": 2,
+    "title": { "en": "Retina Biology Olympiad", "bn": "রেটিনা বায়োলজি অলিম্পিয়াড" },
+    "detail": { "en": "1st in Uttara zone, 18th in the country", "bn": "উত্তরা জোনে ১ম, সারা দেশে ১৮তম" },
+    "note": { "en": "Retina", "bn": "রেটিনা" }
+  },
+  {
+    "id": "biology-nano-olympiad",
+    "group": "coaching",
+    "order": 3,
+    "title": { "en": "Biology Nano Olympiad", "bn": "বায়োলজি ন্যানো অলিম্পিয়াড" },
+    "detail": { "en": "12th place", "bn": "১২তম স্থান" },
+    "note": { "en": "Retina", "bn": "রেটিনা" },
+    "date": "2023"
+  },
+  {
+    "id": "medico-biostar",
+    "group": "coaching",
+    "order": 4,
+    "title": { "en": "BioStar", "bn": "বায়োস্টার" },
+    "detail": { "en": "28th place", "bn": "২৮তম স্থান" },
+    "note": { "en": "Medico", "bn": "মেডিকো" },
+    "date": "2024"
+  },
+  {
+    "id": "medico-biomania",
+    "group": "coaching",
+    "order": 5,
+    "title": { "en": "Biomania", "bn": "বায়োম্যানিয়া" },
+    "detail": { "en": "83rd place", "bn": "৮৩তম স্থান" },
+    "note": { "en": "Medico", "bn": "মেডিকো" },
+    "date": "2024"
+  },
+  {
+    "id": "medico-champ",
+    "group": "coaching",
+    "order": 6,
+    "title": { "en": "Medico Champ", "bn": "মেডিকো চ্যাম্প" },
+    "detail": { "en": "89th place", "bn": "৮৯তম স্থান" },
+    "note": { "en": "Medico", "bn": "মেডিকো" },
+    "date": "2024"
+  },
+  {
+    "id": "ucc-merit-test",
+    "group": "coaching",
+    "order": 7,
+    "title": { "en": "Online merit test", "bn": "অনলাইন মেধা যাচাই পরীক্ষা" },
+    "detail": { "en": "12th place", "bn": "১২তম স্থান" },
+    "note": { "en": "UCC", "bn": "ইউসিসি" },
+    "date": "2024"
+  },
+  {
+    "id": "ucc-biology-star",
+    "group": "coaching",
+    "order": 8,
+    "title": { "en": "Biology Star program", "bn": "বায়োলজি স্টার প্রোগ্রাম" },
+    "detail": { "en": "35th place", "bn": "৩৫তম স্থান" },
+    "note": { "en": "Unique Coaching Center", "bn": "ইউনিক কোচিং সেন্টার" }
   }
 ]

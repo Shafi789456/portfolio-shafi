@@ -20,6 +20,7 @@ export const bn: Texts = {
     academic: 'একাডেমিক',
     cultural: 'সাংস্কৃতিক',
     olympiad: 'অলিম্পিয়াড',
+    coaching: 'কোচিং সেন্টার',
     miscellaneous: 'অন্যান্য'
   },
 

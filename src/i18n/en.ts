@@ -19,6 +19,7 @@ export const en = {
     academic: 'Academic',
     cultural: 'Cultural',
     olympiad: 'Olympiad',
+    coaching: 'Coaching centers',
     miscellaneous: 'Miscellaneous'
   },
 
