@@ -9,9 +9,12 @@
   --grid: rgb(10 122 128 / 9%);
   --grid-strong: rgb(10 122 128 / 20%);
   --accent: #0a7a80;
+  --line: #cfe0e4;
   --deep: #0b2a45;
   --deep-ink: #e8f4f6;
   --deep-accent: #5fd0cb;
+  --field: #123a5c;
+  --field-line: #7ba3bd;
 
   --nav-height: 4rem;
   --gutter: clamp(1.25rem, 5vw, 4rem);
@@ -26,7 +29,10 @@
   --grid: rgb(95 208 203 / 7%);
   --grid-strong: rgb(95 208 203 / 15%);
   --accent: #5fd0cb;
+  --line: #24435f;
   --deep: #051220;
+  --field: #0d2439;
+  --field-line: #6a91ab;
   --deep-ink: #e4eff5;
 }
 
