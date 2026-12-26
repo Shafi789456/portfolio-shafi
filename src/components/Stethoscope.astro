@@ -1,23 +1,45 @@
 ---
-// Frames a 4:5 photo: the tubing runs around its edge and ends in the chest piece.
-// Drawn as lines, so it can draw itself when the page opens.
+// Hangs around a round photo. The photo's circle is centred on 250,290 with a radius of 170,
+// and Hero.astro places the photo to match this viewBox.
+const tube = 'M250 48V72Q250 100 220 102.400A190 190 0 1 0 414.500 385';
 ---
 
-<svg viewBox="0 0 400 500" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg viewBox="40 -130 460 620" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--steel-light)"></stop>
+      <stop offset="0.5" stop-color="var(--steel)"></stop>
+      <stop offset="1" stop-color="var(--steel-dark)"></stop>
+    </linearGradient>
+  </defs>
+
+  <circle class="ring" cx="250" cy="290" r="172"></circle>
+
   <g class="metal">
-    <path pathLength="1" d="M66 -104C50 -70 82 -44 120 -30"></path>
-    <path pathLength="1" d="M174 -104C190 -70 158 -44 120 -30"></path>
+    <path pathLength="1" d="M224 14C184 -14 170 -62 199 -98"></path>
+    <path pathLength="1" d="M276 14C316 -14 330 -62 301 -98"></path>
   </g>
-  <path class="tube" pathLength="1" d="M120 -30V-20Q120 0 100 0H28Q0 0 0 28V472Q0 500 28 500H372Q400 500 400 472V430"></path>
+  <g class="shine">
+    <path pathLength="1" d="M224 14C184 -14 170 -62 199 -98"></path>
+    <path pathLength="1" d="M276 14C316 -14 330 -62 301 -98"></path>
+  </g>
+
   <g class="tips">
-    <path d="M67 -106L76 -119"></path>
-    <path d="M173 -106L164 -119"></path>
+    <ellipse cx="205" cy="-106" rx="10" ry="14" transform="rotate(40 205 -106)"></ellipse>
+    <ellipse cx="295" cy="-106" rx="10" ry="14" transform="rotate(-40 295 -106)"></ellipse>
   </g>
+
+  <path class="joint" d="M222 12Q248 26 250 50Q252 26 278 12"></path>
+  <path class="tube" pathLength="1" d={tube}></path>
+  <path class="sheen" pathLength="1" d={tube}></path>
+
   <g class="chest">
-    <circle class="pulse" cx="400" cy="385" r="48"></circle>
-    <circle class="rim" cx="400" cy="385" r="44"></circle>
-    <circle class="face" cx="400" cy="385" r="32"></circle>
-    <path class="beat" pathLength="1" d="M377 386H389L394 374L402 397L408 386H423"></path>
+    <circle class="pulse" cx="443" cy="335" r="48"></circle>
+    <path class="stem" d="M417 380L428 361"></path>
+    <circle cx="443" cy="335" r="46" fill="url(#steel)"></circle>
+    <circle class="seal" cx="443" cy="335" r="37"></circle>
+    <circle class="face" cx="443" cy="335" r="33"></circle>
+    <path class="beat" pathLength="1" d="M420 336H432L437 323L446 348L452 336H466"></path>
   </g>
 </svg>
 
@@ -30,23 +52,49 @@
     overflow: visible;
   }
 
-  .metal {
+  .ring {
     stroke: var(--steel);
-    stroke-width: 8;
+    stroke-width: 4;
+    opacity: 0.5;
   }
 
-  .tube {
-    stroke: var(--tube);
-    stroke-width: 14;
+  .metal {
+    stroke: var(--steel);
+    stroke-width: 9;
+  }
+
+  .shine {
+    stroke: var(--steel-light);
+    stroke-width: 2.5;
   }
 
   .tips {
+    fill: var(--tube);
+  }
+
+  .joint,
+  .tube {
     stroke: var(--tube);
     stroke-width: 16;
   }
 
-  .rim {
-    fill: var(--steel);
+  .joint {
+    stroke-width: 14;
+  }
+
+  .sheen {
+    stroke: var(--steel-light);
+    stroke-width: 3;
+    opacity: 0.22;
+  }
+
+  .stem {
+    stroke: var(--steel-dark);
+    stroke-width: 13;
+  }
+
+  .seal {
+    fill: var(--tube);
   }
 
   .face {
@@ -55,40 +103,43 @@
 
   .beat {
     stroke: var(--hero);
-    stroke-width: 5;
+    stroke-width: 4.5;
   }
 
   .pulse {
     stroke: var(--steel);
     stroke-width: 3;
     opacity: 0;
-    transform-origin: 400px 385px;
+    transform-origin: 443px 335px;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .metal path,
+    .shine path,
     .tube,
+    .sheen,
     .beat {
       stroke-dasharray: 1;
       animation: draw 0.5s 0.2s ease-out backwards;
     }
 
-    .tube {
-      animation: draw 1s 0.6s ease-in-out backwards;
+    .tube,
+    .sheen {
+      animation: draw 1.1s 0.6s ease-in-out backwards;
     }
 
     .chest {
-      transform-origin: 400px 385px;
-      animation: attach 0.35s 1.45s ease-out backwards;
+      transform-origin: 443px 335px;
+      animation: attach 0.35s 1.55s ease-out backwards;
     }
 
     .beat {
-      animation: draw 0.6s 1.8s linear backwards;
+      animation: draw 0.6s 1.9s linear backwards;
     }
 
     // Three heartbeats, then it rests.
     .pulse {
-      animation: pulse 1.1s 2.2s ease-out 3;
+      animation: pulse 1.1s 2.3s ease-out 3;
     }
   }
 
@@ -99,8 +150,12 @@
     }
 
     1% {
-      opacity: 1;
+      opacity: var(--shown, 1);
     }
+  }
+
+  .sheen {
+    --shown: 0.22;
   }
 
   @keyframes attach {

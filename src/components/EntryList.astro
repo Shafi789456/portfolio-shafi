@@ -1,8 +1,6 @@
 ---
-import type { Entry } from '../data/entry';
-
 interface Props {
-  entries: Entry[];
+  entries: { title: string; detail: string; note?: string; when?: string }[];
   /** Joins the entries with a line, for steps that follow each other. */
   timeline?: boolean;
 }
@@ -12,10 +10,11 @@ const { entries, timeline = false } = Astro.props;
 
 <ul role="list" class:list={{ timeline }}>
   {
-    entries.map(({ title, detail, when }) => (
+    entries.map(({ title, detail, note, when }) => (
       <li data-reveal>
         <h3>{title}</h3>
         <p>{detail}</p>
+        {note && <p class="note">{note}</p>}
         {when && <span>{when}</span>}
       </li>
     ))
@@ -94,6 +93,11 @@ const { entries, timeline = false } = Astro.props;
     font-weight: 600;
   }
 
+  .note {
+    color: inherit;
+    font-weight: 400;
+  }
+
   span {
     font-size: 1.0625rem;
   }
@@ -108,7 +112,7 @@ const { entries, timeline = false } = Astro.props;
     }
 
     p {
-      grid-row: 2;
+      grid-column: 1;
     }
 
     span {

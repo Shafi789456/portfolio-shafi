@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Contact from '../../components/Contact.astro';
+import EntryList from '../../components/EntryList.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import { useLang } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+
+// English is the home page, and Bangla is /bn/.
+export const getStaticPaths = () => [{ params: { lang: undefined } }, { params: { lang: 'bn' } }];
+
+const { lang, t } = useLang(Astro.currentLocale);
+const month = new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC'
+});
+const inOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+
+const education = (await getCollection('education')).sort(inOrder).map(({ data }) => ({
+  title: data.title[lang],
+  detail: data.detail[lang],
+  note: data.note[lang]
+}));
+const achievements = (await getCollection('achievements')).sort(inOrder).map(({ data }) => ({
+  title: data.title[lang],
+  detail: data.detail[lang],
+  when: data.date && month.format(new Date(data.date))
+}));
+---
+
+<Base>
+  <Hero />
+  <Section id="about" title={t.sections.about}>
+    <p class="lead" data-reveal>{t.about}</p>
+  </Section>
+  <Section id="education" title={t.sections.education}>
+    <EntryList entries={education} timeline />
+  </Section>
+  <Section id="achievements" title={t.sections.achievements}>
+    <EntryList entries={achievements} />
+  </Section>
+  <Section id="contact" title={t.contact.heading}>
+    <Contact />
+  </Section>
+</Base>
+
+<style>
+  .lead {
+    margin: 0;
+    font-size: clamp(1.25rem, 1rem + 1.4vw, 2rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+</style>

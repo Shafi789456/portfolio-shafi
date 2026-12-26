@@ -10,6 +10,8 @@
   --hero-ink: #ffffff;
   --hero-accent: #a9e8c4;
   --steel: #cfdcd9;
+  --steel-light: #ffffff;
+  --steel-dark: #8fa39e;
   --tube: #052c20;
   --deep: #093f2e;
   --deep-ink: #ecf8f1;
@@ -32,6 +34,8 @@
   --hero-ink: #f1faf5;
   --hero-accent: #9be3bb;
   --steel: #a9bbb6;
+  --steel-light: #eef5f2;
+  --steel-dark: #6d827c;
   --tube: #04150f;
   --deep: #07130f;
   --deep-ink: #e5f3eb;
@@ -57,6 +61,13 @@ html {
   }
 }
 
+// Pages fade into each other, such as when the language changes.
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 body {
   display: flex;
   flex-direction: column;
@@ -64,7 +75,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-family: 'Anek Latin Variable', system-ui, sans-serif;
+  font-family: 'Anek Latin Variable', 'Anek Bangla Variable', system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.55;
 }
@@ -140,4 +151,9 @@ main {
     opacity: 0;
     transform: translateY(1.75rem);
   }
+}
+
+// Off screen, a drawing's animations are removed, so they start again when it returns.
+.away svg * {
+  animation: none !important;
 }

@@ -7,7 +7,7 @@ if (form && button && notice) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     button.disabled = true;
-    notice.textContent = 'Sending…';
+    notice.textContent = form.dataset.sending ?? '';
 
     try {
       const response = await fetch(form.action, {
@@ -20,10 +20,10 @@ if (form && button && notice) {
       if (!response.ok || !result.success) throw new Error('Not accepted');
 
       form.reset();
-      notice.textContent = 'Message sent. Thank you.';
+      notice.textContent = form.dataset.sent ?? '';
     } catch {
       // What was typed stays in the form, so it can be sent again.
-      notice.textContent = "Your message wasn't sent. Check your connection and try again.";
+      notice.textContent = form.dataset.failed ?? '';
     } finally {
       button.disabled = false;
     }

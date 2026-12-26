@@ -1,0 +1,57 @@
+---
+import { Languages } from '@lucide/astro';
+import { useLang } from '../i18n';
+
+const { other } = useLang(Astro.currentLocale);
+---
+
+<a id="language-link" href={other.home} hreflang={other.lang} lang={other.lang}>
+  <Languages size={20} aria-hidden="true" /><span>{other.label}</span>
+</a>
+
+<script>
+  // Opens the other language at the section being read, not at the top.
+  document.querySelector<HTMLAnchorElement>('#language-link')?.addEventListener('click', (event) => {
+    const link = event.currentTarget as HTMLAnchorElement;
+    const middle = window.innerHeight / 2;
+    const current = [...document.querySelectorAll<HTMLElement>('main section[id]')].find((section) => {
+      const { top, bottom } = section.getBoundingClientRect();
+      return top <= middle && bottom > middle;
+    });
+    link.hash = current?.id ?? '';
+  });
+</script>
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.6rem;
+    text-decoration: none;
+
+    /* The device's own font, so English pages don't download the Bangla one for a single word. */
+    &:lang(bn) {
+      font-family: system-ui, sans-serif;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  /* Narrow phones only have room for the icon. The name stays for screen readers. */
+  @media (max-width: 27.99rem) {
+    span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: clip;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+</style>
