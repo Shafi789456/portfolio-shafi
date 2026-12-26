@@ -83,7 +83,7 @@ const { entries, timeline = false } = Astro.props;
 
   h3 {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
     font-weight: 600;
     line-height: 1.3;
   }

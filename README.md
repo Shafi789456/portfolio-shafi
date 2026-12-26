@@ -2,7 +2,7 @@
 
 The personal portfolio of **Samsul Alam Shafi**, who is studying medicine at Sir Salimullah Medical College, Dhaka, Bangladesh.
 
-**Status:** in progress. The base of the site is built, and About, Education and Achievements have content. The contact form is built, and needs the email, WhatsApp number and form key in `src/data/contact.ts`.
+**Status:** in progress. The base of the site is built, and About, Education and Achievements have content. The contact form works, and the email and WhatsApp number still need adding in `src/data/contact.ts`.
 
 ## Stack
 
@@ -10,7 +10,7 @@ The personal portfolio of **Samsul Alam Shafi**, who is studying medicine at Sir
 |---|---|
 | Framework | [Astro](https://astro.build) with TypeScript, built to static HTML |
 | Content (planned) | Markdown and JSON files, checked by a schema at build time |
-| Styles | SCSS with CSS variables, in light and dark themes |
+| Styles | SCSS with CSS variables, in dark (default) and light themes |
 | Icons | [Lucide](https://lucide.dev), and the WhatsApp logo from [Simple Icons](https://simpleicons.org) |
 | Contact form | [Web3Forms](https://web3forms.com) |
 | Hosting | [Vercel](https://vercel.com) |

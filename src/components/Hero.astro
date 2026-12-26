@@ -1,5 +1,7 @@
 ---
-import { Cross, GraduationCap, Mail, MapPin } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import { GraduationCap, Mail, MapPin } from '@lucide/astro';
+import photo from '../assets/shafi.jpg';
 import Stethoscope from './Stethoscope.astro';
 ---
 
@@ -14,7 +16,15 @@ import Stethoscope from './Stethoscope.astro';
       <a href="#contact"><Mail size={20} aria-hidden="true" />Contact</a>
     </div>
     <div class="art">
-      <Cross class="watermark" stroke-width={0.6} aria-hidden="true" />
+      <Image
+        class="photo"
+        src={photo}
+        alt="Samsul Alam Shafi, wearing glasses and a navy blue suit"
+        widths={[320, 480, 760]}
+        sizes="(min-width: 48rem) 23rem, 16rem"
+        loading="eager"
+        fetchpriority="high"
+      />
       <Stethoscope />
     </div>
   </div>
@@ -83,21 +93,16 @@ import Stethoscope from './Stethoscope.astro';
 
   .art {
     position: relative;
-    isolation: isolate;
-    width: min(15rem, 70%);
-    margin-inline: auto;
+    width: min(16rem, 78%);
+    // Room for the ear pieces above the photo.
+    margin: 5rem auto 0;
   }
 
-  // A faint medical cross behind the stethoscope.
-  .art :global(.watermark) {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    z-index: -1;
-    width: 150%;
+  .art :global(.photo) {
+    display: block;
+    width: 100%;
     height: auto;
-    translate: -50% -50%;
-    fill: currentColor;
-    opacity: 0.06;
+    border-radius: 7%/5.6%;
   }
 
   @media (min-width: 48rem) {
@@ -112,8 +117,9 @@ import Stethoscope from './Stethoscope.astro';
     }
 
     .art {
-      width: 100%;
-      max-width: 25rem;
+      justify-self: center;
+      width: min(86%, 23rem);
+      margin: 6rem 0 0;
     }
   }
 </style>

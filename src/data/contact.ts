@@ -4,5 +4,5 @@ export const contact = {
   /** With the country code, such as "+880 1XXX XXXXXX". */
   whatsapp: '',
   /** From web3forms.com. This key is meant to be public: it can only send mail to its owner. */
-  formKey: ''
+  formKey: '51385db5-b3da-4b15-a007-ce7b5b999de1'
 };
