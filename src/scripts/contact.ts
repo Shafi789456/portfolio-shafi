@@ -31,4 +31,29 @@ if (form && button && notice) {
 }
 
 // Makes this file a module, so its names stay private to it.
+// Clicking the email copies it and says so. If copying is blocked, the mail app opens instead.
+const copied = document.querySelector<HTMLElement>('#copied');
+let hideCopied = 0;
+
+document.querySelector<HTMLAnchorElement>('[data-copy]')?.addEventListener('click', async (event) => {
+  const link = event.currentTarget as HTMLAnchorElement;
+  event.preventDefault();
+  try {
+    await navigator.clipboard.writeText(link.dataset.copy ?? '');
+  } catch {
+    window.location.href = link.href;
+    return;
+  }
+  const label = copied?.querySelector('span');
+  if (!copied || !label) return;
+  label.textContent = copied.dataset.text ?? '';
+  copied.classList.add('shown');
+  clearTimeout(hideCopied);
+  hideCopied = window.setTimeout(() => {
+    copied.classList.remove('shown');
+    // Emptied once hidden, so that a screen reader announces it again next time.
+    hideCopied = window.setTimeout(() => (label.textContent = ''), 300);
+  }, 3000);
+});
+
 export {};

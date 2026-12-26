@@ -1,5 +1,5 @@
 ---
-import { Mail, Phone, Send } from '@lucide/astro';
+import { Check, Mail, Phone, Send } from '@lucide/astro';
 import { contact } from '../data/contact';
 import { useLang } from '../i18n';
 import WhatsAppIcon from './WhatsAppIcon.astro';
@@ -27,12 +27,14 @@ const channels = [
         <Icon size={24} aria-hidden="true" />
         <div>
           <h3>{label}</h3>
-          <a href={href}>{value}</a>
+          <a href={href} data-copy={value === email ? value : undefined}>{value}</a>
         </div>
       </li>
     ))
   }
 </ul>
+
+<div id="copied" role="status" data-text={text.emailCopied}><Check size={20} aria-hidden="true" /><span></span></div>
 
 <form id="contact-form" data-reveal action="https://api.web3forms.com/submit" method="post" data-sending={text.sending} data-sent={text.sent} data-failed={text.failed}>
   <input type="hidden" name="access_key" value={formKey} />
@@ -112,6 +114,30 @@ const channels = [
     overflow-wrap: anywhere;
   }
 
+  // The message at the top right after the email is copied.
+  #copied {
+    position: fixed;
+    top: calc(var(--nav-height) + 1rem);
+    right: var(--gutter);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.1rem;
+    border-radius: 0.4rem;
+    background: var(--deep-accent);
+    color: var(--deep);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 35%);
+    pointer-events: none;
+
+    &:not(:global(.shown)) {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+
   form {
     display: grid;
     gap: 1.25rem;
@@ -180,6 +206,17 @@ const channels = [
 
   // The email, phone and WhatsApp icons ring in turn, and the fields rise one by one.
   @media (prefers-reduced-motion: no-preference) {
+    #copied {
+      transition:
+        opacity 0.25s ease-out,
+        transform 0.25s ease-out,
+        visibility 0.25s;
+
+      &:not(:global(.shown)) {
+        transform: translateX(1.5rem);
+      }
+    }
+
     li:global(.seen) > :global(svg) {
       animation: ring 0.9s 0.7s ease-in-out 2;
     }

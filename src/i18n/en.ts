@@ -27,6 +27,7 @@ export const en = {
       'Would you like to ask Shafi about his studies or his olympiads, or invite him to an event or project? Write to him here, and leave your email so he can reply.',
     note: 'Shafi is still a student, so please see a doctor for medical advice.',
     email: 'Email',
+    emailCopied: 'Email copied',
     phone: 'Phone',
     whatsapp: 'WhatsApp',
     yourName: 'Your name',
