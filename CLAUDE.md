@@ -2,6 +2,8 @@
 
 A static Astro and TypeScript site for Samsul Alam Shafi, who is studying medicine at Sir Salimullah Medical College, Dhaka.
 
+The README and `guide/` (editing, design, publishing) explain the site to people. Update them when what they describe changes.
+
 ## Commands
 
 - `npm run dev`: local site at http://localhost:4321
@@ -42,6 +44,7 @@ Run `check` and `build` before every commit. Keep TypeScript on version 6 until 
 ## Files to know
 
 - `src/assets/shafi.jpg`: his photo, cropped square and shown round. `Stethoscope.astro` is drawn around that circle.
+- `src/components/WrittenName.astro`: the name at the top, which writes itself from the outlines in `src/data/name-outlines.json`. If the name or its font changes, run `tools/name-outlines.py` again (its first lines say how); the build fails if the name doesn't match.
 - `src/layouts/Base.astro`: the shell of every page, with the meta tags, theme script and Vercel Analytics.
 - `src/components/SectionIcon.astro`: the icon of each section. A new section needs one here and a drawing in `Watermark.astro`.
 - `public/og-cover.png`: the 1200 × 630 preview image for shared links. It shows his name and college, so redo it if those change.

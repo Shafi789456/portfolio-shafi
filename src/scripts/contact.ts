@@ -30,7 +30,6 @@ if (form && button && notice) {
   });
 }
 
-// Makes this file a module, so its names stay private to it.
 // Clicking the email copies it and says so. If copying is blocked, the mail app opens instead.
 const copied = document.querySelector<HTMLElement>('#copied');
 let hideCopied = 0;
@@ -56,4 +55,5 @@ document.querySelector<HTMLAnchorElement>('[data-copy]')?.addEventListener('clic
   }, 3000);
 });
 
+// Makes this file a module, so its names stay private to it.
 export {};

@@ -4,6 +4,7 @@ import { GraduationCap, Mail, MapPin } from '@lucide/astro';
 import photo from '../assets/shafi.jpg';
 import { useLang } from '../i18n';
 import Stethoscope from './Stethoscope.astro';
+import WrittenName from './WrittenName.astro';
 
 const { t } = useLang(Astro.currentLocale);
 ---
@@ -11,7 +12,7 @@ const { t } = useLang(Astro.currentLocale);
 <section class="hero pattern">
   <div class="wrap" data-replay>
     <div>
-      <h1>{t.name}</h1>
+      <WrittenName />
       <ul role="list">
         <li><GraduationCap size={26} aria-hidden="true" />{t.role}</li>
         <li><MapPin size={26} aria-hidden="true" />{t.location}</li>
@@ -46,21 +47,6 @@ const { t } = useLang(Astro.currentLocale);
     display: grid;
     gap: 2.5rem;
     padding-block: 3.5rem 3rem;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: clamp(2.5rem, 13vw, 5.5rem);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-  }
-
-  // Bangla letters have parts above and below the line, so they need more room.
-  h1:lang(bn) {
-    font-size: clamp(2.75rem, 14vw, 6rem);
-    line-height: 1.2;
-    letter-spacing: 0;
   }
 
   ul {
@@ -119,15 +105,11 @@ const { t } = useLang(Astro.currentLocale);
     border-radius: 50%;
   }
 
-  // The text arrives one line after another while the stethoscope draws itself.
+  // The lines under the name arrive one after another while the name is written.
   @media (prefers-reduced-motion: no-preference) {
-    h1 {
-      animation: arrive 0.7s ease-out backwards;
-    }
-
     li,
     a {
-      animation: arrive-faded 0.6s 0.25s ease-out backwards;
+      animation: arrive 0.6s 0.25s ease-out backwards;
     }
 
     li + li {
@@ -141,12 +123,6 @@ const { t } = useLang(Astro.currentLocale);
 
   @keyframes arrive {
     from {
-      transform: translateX(-1rem);
-    }
-  }
-
-  @keyframes arrive-faded {
-    from {
       opacity: 0;
       transform: translateX(-1rem);
     }
@@ -157,14 +133,6 @@ const { t } = useLang(Astro.currentLocale);
       grid-template-columns: 1.7fr 1fr;
       align-items: center;
       min-height: min(calc(100svh - var(--nav-height)), 48rem);
-    }
-
-    h1 {
-      font-size: clamp(3.5rem, 7.8vw, 6.75rem);
-    }
-
-    h1:lang(bn) {
-      font-size: clamp(3.75rem, 8vw, 7rem);
     }
 
     .art {
