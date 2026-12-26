@@ -15,7 +15,7 @@ const channels = [
 <ul role="list">
   {
     channels.map(({ label, value, href, Icon }) => (
-      <li>
+      <li data-reveal>
         <Icon size={24} aria-hidden="true" />
         <div>
           <h3>{label}</h3>
@@ -26,7 +26,7 @@ const channels = [
   }
 </ul>
 
-<form id="contact-form" action="https://api.web3forms.com/submit" method="post">
+<form id="contact-form" data-reveal action="https://api.web3forms.com/submit" method="post">
   <input type="hidden" name="access_key" value={formKey} />
   <input type="hidden" name="subject" value={`New message from the ${site.name} portfolio`} />
   <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />

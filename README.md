@@ -28,7 +28,7 @@ src/
   data/              name, description, list of sections, education, achievements, contact details
   layouts/Base.astro the shell of every page
   pages/             home page and 404 page
-  scripts/           theme button and contact form
+  scripts/           theme button, scroll animations and contact form
   styles/global.scss colours and base styles
 ```
 
@@ -38,6 +38,7 @@ src/
 |---|---|
 | `dev` | All work on the site happens here |
 | `live` | The published site. Merging `dev` into `live` deploys it |
+| `feature/…` | One branch for each big task, merged into `dev` when it is done |
 | `main` | The starting point of the repository. Not deployed |
 
 To publish, open a pull request from `dev` into `live` and merge it.

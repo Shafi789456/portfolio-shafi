@@ -12,7 +12,7 @@ Run `check` and `build` before every commit. Keep TypeScript on version 6 until 
 
 ## Branches
 
-- `dev`: all work happens here.
+- `dev`: finished work. Make a `feature/<name>` branch from it for each big task, and merge it back once the checks pass. Small fixes can go straight to `dev`.
 - `live`: the published site. Merging `dev` into it deploys to Vercel, so merge only when the user asks, and never while placeholder text remains.
 - `main`: the starting README. Not deployed.
 
@@ -27,8 +27,9 @@ Run `check` and `build` before every commit. Keep TypeScript on version 6 until 
 
 ## Design
 
-- It must look like a doctor's site: navy, teal and white, with the ECG paper hero. No pink or pinkish colours.
+- It must look like a doctor's site: surgical-scrubs green and white, with the stethoscope in the hero and a faint medical watermark behind each section. No pink or pinkish colours.
 - Colours are CSS variables in `src/styles/global.scss`. Set both the light and dark values, and don't write colours in components.
+- `scripts/scroll.ts` runs the scroll animations. Add `data-reveal` to anything that should appear as it scrolls into view. Everything must still show without scripts and with reduced motion.
 - Icons come from `@lucide/astro`, except the WhatsApp logo in `WhatsAppIcon.astro`. Icons beside text get `aria-hidden="true"`; a button with only an icon needs an `aria-label`.
 - The font is Anek Latin.
 - Check changes at 360 px, 768 px and 1280 px, in both themes, by keyboard, and with reduced motion.
@@ -36,5 +37,5 @@ Run `check` and `build` before every commit. Keep TypeScript on version 6 until 
 ## Files to know
 
 - `src/layouts/Base.astro`: the shell of every page, with the meta tags, theme script and Vercel Analytics.
-- `src/components/SectionIcon.astro`: the icon of each section. A new section needs one here.
+- `src/components/SectionIcon.astro`: the icon of each section. A new section needs one here and a drawing in `Watermark.astro`.
 - `public/og-cover.png`: the 1200 × 630 preview image for shared links. It shows his name and college, so redo it if those change.
