@@ -11,7 +11,7 @@ interface Props {
 const { id, title } = Astro.props;
 ---
 
-<section id={id} class:list={{ deep: id === 'contact' }} aria-labelledby={`${id}-title`}>
+<section id={id} class:list={['pattern', { deep: id === 'contact', lab: id === 'education' || id === 'achievements' }]} aria-labelledby={`${id}-title`}>
   <div class="wrap">
     <h2 id={`${id}-title`} data-reveal><span><SectionIcon id={id} /></span>{title}</h2>
     <Watermark id={id} />
@@ -21,8 +21,6 @@ const { id, title } = Astro.props;
 
 <style lang="scss">
   section {
-    position: relative;
-    isolation: isolate;
     overflow: clip;
     padding-block: clamp(3.5rem, 8vw, 6.5rem);
   }
@@ -33,6 +31,7 @@ const { id, title } = Astro.props;
 
   section.deep {
     --watermark: var(--deep-accent);
+    --pattern: var(--deep-accent);
 
     background: var(--deep);
     color: var(--deep-ink);
@@ -56,6 +55,7 @@ const { id, title } = Astro.props;
   }
 
   h2 span {
+    position: relative;
     display: grid;
     flex: none;
     place-items: center;
@@ -81,6 +81,28 @@ const { id, title } = Astro.props;
 
     :global(.reveal) h2:not(:global(.seen)) :global(svg *) {
       stroke-dashoffset: 80;
+    }
+
+    // Two rings spread from it, like a pulse.
+    h2:global(.seen) span::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--watermark, var(--accent));
+      border-radius: 50%;
+      opacity: 0;
+      animation: spread 1.2s 1s ease-out 2;
+    }
+  }
+
+  @keyframes spread {
+    from {
+      opacity: 0.8;
+    }
+
+    to {
+      opacity: 0;
+      transform: scale(1.7);
     }
   }
 

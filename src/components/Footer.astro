@@ -6,7 +6,7 @@ const { lang, t } = useLang(Astro.currentLocale);
 const year = new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', { year: 'numeric' }).format(new Date());
 ---
 
-<footer>
+<footer class="pattern">
   <div class="wrap">
     <p>© {year} {t.name}</p>
     <a href="#main"><ArrowUp size={18} aria-hidden="true" />{t.backToTop}</a>
@@ -15,6 +15,8 @@ const year = new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', { year: 
 
 <style lang="scss">
   footer {
+    --pattern: var(--deep-accent);
+
     background: var(--deep);
     color: var(--deep-ink);
   }

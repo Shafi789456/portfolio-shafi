@@ -178,6 +178,69 @@ const channels = [
     margin: 0;
   }
 
+  // The email, phone and WhatsApp icons ring in turn, and the fields rise one by one.
+  @media (prefers-reduced-motion: no-preference) {
+    li:global(.seen) > :global(svg) {
+      animation: ring 0.9s 0.7s ease-in-out 2;
+    }
+
+    li:nth-child(2):global(.seen) > :global(svg) {
+      animation-delay: 1s;
+    }
+
+    li:nth-child(3):global(.seen) > :global(svg) {
+      animation-delay: 1.3s;
+    }
+
+    form > * {
+      transition:
+        opacity 0.6s ease-out,
+        transform 0.6s ease-out;
+    }
+
+    form > :nth-child(5) {
+      transition-delay: 0.12s;
+    }
+
+    form > :nth-child(6) {
+      transition-delay: 0.24s;
+    }
+
+    form > :nth-child(7) {
+      transition-delay: 0.36s;
+    }
+
+    :global(.reveal) form:not(:global(.seen)) > * {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+
+    button :global(svg) {
+      transition: transform 0.25s ease-out;
+    }
+
+    button:hover:not(:disabled) :global(svg),
+    button:focus-visible :global(svg) {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  @keyframes ring {
+    15%,
+    45% {
+      transform: rotate(-14deg);
+    }
+
+    30%,
+    60% {
+      transform: rotate(14deg);
+    }
+
+    75% {
+      transform: none;
+    }
+  }
+
   @media (min-width: 40rem) {
     form {
       grid-template-columns: 1fr 1fr;
