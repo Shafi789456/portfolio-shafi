@@ -145,3 +145,8 @@ main {
     transform: translateY(1.75rem);
   }
 }
+
+// Off screen, a drawing's animations are removed, so they start again when it returns.
+.away svg * {
+  animation: none !important;
+}

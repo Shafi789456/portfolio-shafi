@@ -6,10 +6,10 @@ export const site = {
     'Samsul Alam Shafi is a third-year MBBS student at Sir Salimullah Medical College. Becoming a doctor is his dream, and he is now working towards it. He lives in Uttara, Dhaka.'
 };
 
-/** The one list of sections: the navbar and the home page both read it. */
+/** The one list of sections: the navbar shows the title, the page shows the heading if there is one. */
 export const sections = [
   { id: 'about', title: 'About' },
   { id: 'education', title: 'Education' },
   { id: 'achievements', title: 'Achievements' },
-  { id: 'contact', title: 'Contact' }
+  { id: 'contact', title: 'Contact', heading: 'Contact with Shafi' }
 ] as const;

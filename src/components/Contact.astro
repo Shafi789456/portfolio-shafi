@@ -12,6 +12,14 @@ const channels = [
 ];
 ---
 
+<div class="intro" data-reveal>
+  <p>
+    Would you like to ask Shafi about his studies or his olympiads, or invite him to an event or project? Write to him
+    here, and leave your email so he can reply.
+  </p>
+  <p>Shafi is still a student, so please see a doctor for medical advice.</p>
+</div>
+
 <ul role="list">
   {
     channels.map(({ label, value, href, Icon }) => (
@@ -54,6 +62,19 @@ const channels = [
 </script>
 
 <style lang="scss">
+  .intro {
+    margin-bottom: 2rem;
+
+    p {
+      margin: 0 0 0.6rem;
+      text-wrap: pretty;
+    }
+
+    p:last-child {
+      font-size: 1.0625rem;
+    }
+  }
+
   ul {
     display: grid;
     gap: 1.25rem 2rem;

@@ -13,7 +13,7 @@ import Base from '../layouts/Base.astro';
   <Hero />
   {
     sections.map((section) => (
-      <Section id={section.id} title={section.title}>
+      <Section id={section.id} title={'heading' in section ? section.heading : section.title}>
         {section.id === 'about' ? (
           <p class="lead" data-reveal>{site.about}</p>
         ) : section.id === 'education' ? (
