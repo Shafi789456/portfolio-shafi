@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import AchievementGroup from '../../components/AchievementGroup.astro';
 import Contact from '../../components/Contact.astro';
 import EcgLine from '../../components/EcgLine.astro';
 import EntryList from '../../components/EntryList.astro';
@@ -40,7 +41,7 @@ const education = (await getCollection('education')).sort(inOrder).map(({ data }
 const achievements = (await getCollection('achievements')).sort(inOrder);
 const groups = achievementGroups
   .map((id) => ({
-    title: t.achievementGroups[id],
+    id,
     entries: achievements
       .filter(({ data }) => data.group === id)
       .map(({ data }) => ({
@@ -64,12 +65,7 @@ const groups = achievementGroups
   </Section>
   <Section id="achievements" title={t.sections.achievements}>
     {
-      groups.map(({ title, entries }) => (
-        <div class="group">
-          <h3 data-reveal>{title}</h3>
-          <EntryList entries={entries} heading="h4" />
-        </div>
-      ))
+      groups.map((group) => <AchievementGroup {...group} />)
     }
   </Section>
   <Section id="contact" title={t.contact.heading}>
@@ -78,19 +74,6 @@ const groups = achievementGroups
 </Base>
 
 <style>
-  .group + .group {
-    margin-top: 3.5rem;
-  }
-
-  h3 {
-    margin: 0 0 1.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--accent);
-    font-size: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
   .lead {
     margin: 0;
     font-size: clamp(1.25rem, 1rem + 1.4vw, 2rem);

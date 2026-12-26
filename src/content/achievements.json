@@ -18,20 +18,20 @@
     "date": "2024"
   },
   {
-    "id": "ndc-attendance",
-    "group": "academic",
-    "order": 3,
-    "title": { "en": "Perfect attendance certificate", "bn": "শতভাগ উপস্থিতির সনদ" },
-    "note": { "en": "Notre Dame College, Dhaka", "bn": "নটর ডেম কলেজ, ঢাকা" }
-  },
-  {
     "id": "class-10",
     "group": "academic",
-    "order": 4,
+    "order": 3,
     "title": { "en": "1st position in class 10", "bn": "দশম শ্রেণিতে প্রথম স্থান" },
     "detail": { "en": "Test, preparatory test and final model test", "bn": "টেস্ট, প্রিপারেটরি টেস্ট ও ফাইনাল মডেল টেস্ট" },
     "note": { "en": "Rajuk Uttara Model College", "bn": "রাজউক উত্তরা মডেল কলেজ" },
     "date": "2022"
+  },
+  {
+    "id": "ndc-attendance",
+    "group": "academic",
+    "order": 4,
+    "title": { "en": "Perfect attendance certificate", "bn": "শতভাগ উপস্থিতির সনদ" },
+    "note": { "en": "Notre Dame College, Dhaka", "bn": "নটর ডেম কলেজ, ঢাকা" }
   },
   {
     "id": "class-3",
@@ -76,7 +76,8 @@
     "group": "cultural",
     "order": 1,
     "title": { "en": "Acting, Sir Salimullah Medical College", "bn": "অভিনয়, স্যার সলিমুল্লাহ মেডিকেল কলেজ" },
-    "detail": { "en": "1st place", "bn": "প্রথম স্থান" }
+    "detail": { "en": "1st place", "bn": "প্রথম স্থান" },
+    "date": "2026"
   },
   {
     "id": "photography",

@@ -36,7 +36,7 @@ Add a block to `src/content/achievements.json`:
 ```
 
 - `group` is `academic`, `cultural`, `olympiad`, `coaching`, `research` or `miscellaneous`. A group shows on the page once it has an entry.
-- `order` sets its place in the group. The lowest number comes first.
+- `order` sets its place in the group. The lowest number comes first. The first three always show, and the rest open with the "View more" button, so give the best ones the lowest numbers.
 - `detail` is the result and `note` is the school or college. Leave out either one if there is nothing to say.
 - `date` can be a year (`2026`), a month (`2026-12`), a day (`2026-12-26`) or two years (`2023/2024`). The site writes it out in each language. Leave the line out if the date isn't known.
 - Put a comma between blocks, but not after the last one.
