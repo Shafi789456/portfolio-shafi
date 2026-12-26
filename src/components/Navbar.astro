@@ -1,0 +1,112 @@
+---
+import { sections, site } from '../data/site';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="navbar">
+  <div class="wrap bar">
+    <a class="home" href="/">{site.name}</a>
+    <nav id="menu" popover aria-label="Main">
+      <ul role="list">
+        {sections.map(({ id, title }) => <li><a href={`/#${id}`}>{title}</a></li>)}
+      </ul>
+    </nav>
+    <ThemeToggle />
+    <button class="menu-button" type="button" popovertarget="menu">Menu</button>
+  </div>
+</header>
+
+<script>
+  // The browser opens and closes the menu; this only closes it after a link is chosen.
+  const menu = document.getElementById('menu');
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a') && menu.matches(':popover-open')) menu.hidePopover();
+  });
+</script>
+
+<style lang="scss">
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--nav-height);
+  }
+
+  .home {
+    margin-right: auto;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: block;
+    padding: 0.65rem 0.6rem;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @media (max-width: 55.99rem) {
+    nav {
+      position: fixed;
+      inset: var(--nav-height) 0 auto;
+      width: 100%;
+      max-height: calc(100dvh - var(--nav-height));
+      margin: 0;
+      padding: 0.5rem var(--gutter) 1.5rem;
+      border: 0;
+      overflow-y: auto;
+      background: var(--page);
+      color: var(--ink);
+      font-size: 1.5rem;
+
+      &::backdrop {
+        background: rgb(5 18 32 / 45%);
+      }
+
+      a {
+        padding-inline: 0;
+      }
+    }
+  }
+
+  @media (min-width: 56rem) {
+    // On wide screens the same list sits in the bar instead of a popover.
+    nav {
+      display: block;
+      position: static;
+      width: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: visible;
+      background: none;
+      color: inherit;
+    }
+
+    ul {
+      display: flex;
+    }
+
+    .menu-button {
+      display: none;
+    }
+  }
+</style>

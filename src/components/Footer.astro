@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site';
+---
+
+<footer>
+  <div class="wrap">
+    <p>© {new Date().getFullYear()} {site.name}</p>
+    <a href="#main">Back to top</a>
+  </div>
+</footer>
+
+<style lang="scss">
+  footer {
+    background: var(--deep);
+    color: var(--deep-ink);
+  }
+
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem 2rem;
+  }
+
+  p {
+    margin: 0;
+  }
+</style>
