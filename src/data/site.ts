@@ -2,3 +2,6 @@
 export const sections = ['about', 'education', 'achievements', 'contact'] as const;
 
 export type SectionId = (typeof sections)[number];
+
+/** The groups of achievements, in order. A group shows once it has an entry. */
+export const achievementGroups = ['academic', 'cultural', 'olympiad', 'miscellaneous'] as const;
