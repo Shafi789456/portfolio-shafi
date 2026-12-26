@@ -1,5 +1,5 @@
 ---
-import { Brain, Dna, HeartPulse, Stethoscope } from '@lucide/astro';
+import { Brain, HeartPulse, Microscope, Stethoscope } from '@lucide/astro';
 import type { sections } from '../data/site';
 
 interface Props {
@@ -9,60 +9,111 @@ interface Props {
 const drawings = {
   about: HeartPulse,
   education: Brain,
-  achievements: Dna,
+  achievements: Microscope,
   contact: Stethoscope
 };
 
-const Drawing = drawings[Astro.props.id];
+const { id } = Astro.props;
+const Drawing = drawings[id];
 ---
 
-<div><Drawing size={400} stroke-width={1} aria-hidden="true" /></div>
+<div class:list={['watermark', id]} data-reveal><Drawing size={400} stroke-width={1} aria-hidden="true" /></div>
 
 <style lang="scss">
-  // Sits behind the section's text. The section needs position, overflow and isolation.
-  div {
+  // On small screens it sits behind the text, in the corner of the section.
+  .watermark {
     position: absolute;
-    right: -4rem;
-    bottom: -3rem;
+    right: 0.75rem;
+    bottom: 1.5rem;
     z-index: -1;
-    width: 16rem;
-    opacity: 0.09;
+    width: 11rem;
     color: var(--watermark, var(--accent));
     pointer-events: none;
-  }
 
-  div :global(svg) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  @media (min-width: 56rem) {
-    div {
-      right: auto;
-      bottom: -5rem;
-      left: max(-3rem, calc(50vw - 46rem));
-      width: 25rem;
+    :global(svg) {
+      display: block;
+      width: 100%;
+      height: auto;
+      opacity: 0.12;
     }
   }
 
-  // Drifts slightly as the section passes. Browsers without scroll timelines keep it still.
+  // On wide screens it has its own place under the heading, so it is never cut off.
+  @media (min-width: 56rem) {
+    .watermark {
+      position: static;
+      grid-area: 2 / 1;
+      align-self: center;
+      width: min(100%, 23rem);
+      padding: 1.5rem;
+
+      :global(svg) {
+        opacity: 0.22;
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
+    // Each drawing draws itself when it comes into view.
+    .watermark :global(svg *) {
+      stroke-dasharray: 100;
+      transition: stroke-dashoffset 2.2s 0.2s ease-in-out;
+    }
+
+    :global(.reveal) .watermark:not(:global(.seen)) :global(svg *) {
+      stroke-dashoffset: 100;
+    }
+
+    // The heart beats a few times, then rests.
+    .about:global(.seen) :global(svg) {
+      animation: beat 1.1s 2s ease-in-out 5;
+    }
+
+    // The others move with the scroll. Browsers without scroll timelines keep them still.
     @supports (animation-timeline: view()) {
-      div {
-        animation: drift linear both;
+      .education :global(svg),
+      .achievements :global(svg) {
+        animation: grow linear both;
+        animation-timeline: view();
+      }
+
+      .contact :global(svg) {
+        transform-origin: 50% 10%;
+        animation: sway linear both;
         animation-timeline: view();
       }
     }
   }
 
-  @keyframes drift {
+  @keyframes beat {
+    15%,
+    45% {
+      transform: scale(1.07);
+    }
+
+    30%,
+    60% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes grow {
     from {
-      transform: translateY(4rem) rotate(-8deg);
+      transform: scale(0.8);
     }
 
     to {
-      transform: translateY(-4rem) rotate(8deg);
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes sway {
+    from {
+      transform: rotate(-14deg);
+    }
+
+    to {
+      transform: rotate(14deg);
     }
   }
 </style>

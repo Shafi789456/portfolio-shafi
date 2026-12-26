@@ -12,9 +12,9 @@ const { id, title } = Astro.props;
 ---
 
 <section id={id} class:list={{ deep: id === 'contact' }} aria-labelledby={`${id}-title`}>
-  <Watermark id={id} />
   <div class="wrap">
     <h2 id={`${id}-title`} data-reveal><span><SectionIcon id={id} /></span>{title}</h2>
+    <Watermark id={id} />
     <div class="content"><slot /></div>
   </div>
 </section>
@@ -85,14 +85,29 @@ const { id, title } = Astro.props;
   }
 
   @media (min-width: 56rem) {
+    // Each section fills the screen under the navbar, up to a limit for tall monitors.
+    section {
+      display: grid;
+      min-height: min(calc(100svh - var(--nav-height)), 56rem);
+    }
+
     .wrap {
       display: grid;
-      grid-template-columns: 1fr 2fr;
-      column-gap: 2rem;
+      grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 8fr);
+      gap: 1rem clamp(2rem, 5vw, 5rem);
     }
 
     h2 {
       margin: 0;
+      font-size: clamp(2.25rem, 4vw, 3.5rem);
+    }
+
+    .content {
+      grid-area: 1 / 2 / -1;
+      align-self: center;
+      width: 100%;
+      max-width: 48rem;
+      font-size: 1.25rem;
     }
   }
 </style>

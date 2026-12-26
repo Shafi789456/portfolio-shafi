@@ -15,7 +15,7 @@ import Base from '../layouts/Base.astro';
     sections.map((section) => (
       <Section id={section.id} title={section.title}>
         {section.id === 'about' ? (
-          <p data-reveal>{site.about}</p>
+          <p class="lead" data-reveal>{site.about}</p>
         ) : section.id === 'education' ? (
           <EntryList entries={education} timeline />
         ) : section.id === 'achievements' ? (
@@ -27,3 +27,12 @@ import Base from '../layouts/Base.astro';
     ))
   }
 </Base>
+
+<style>
+  .lead {
+    margin: 0;
+    font-size: clamp(1.25rem, 1rem + 1.4vw, 2rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+</style>
