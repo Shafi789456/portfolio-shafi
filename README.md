@@ -2,7 +2,7 @@
 
 The personal portfolio of **Samsul Alam Shafi**, who is studying medicine at Sir Salimullah Medical College, Dhaka, Bangladesh.
 
-**Status:** in progress. The base of the site is built, and About, Education and Achievements have content. The contact form is built, and needs the email, WhatsApp number and form key in `src/data/contact.ts`.
+**Status:** in progress. The base of the site is built, and About, Education and Achievements have content. The contact form works, and the email and WhatsApp number still need adding in `src/data/contact.ts`.
 
 ## Stack
 
