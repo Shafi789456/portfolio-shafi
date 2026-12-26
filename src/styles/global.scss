@@ -1,4 +1,4 @@
-// Surgical scrubs green on white, with steel for the stethoscope.
+// The light theme: surgical scrubs green on white, with steel for the stethoscope.
 :root {
   color-scheme: light;
   --page: #ffffff;
@@ -7,6 +7,9 @@
   --accent: #0b7349;
   --line: #cde2d5;
   --hero: #0c5f43;
+  --hero-glow: none;
+  // How bright the moving light behind the text is. More than this makes text hard to read.
+  --scan: 8%;
   --hero-ink: #ffffff;
   --hero-accent: #a9e8c4;
   --steel: #cfdcd9;
@@ -23,24 +26,30 @@
   --gutter: clamp(1.25rem, 5vw, 4rem);
 }
 
+// The colours of the dark theme on Nafi's portfolio: navy, sky blue and indigo.
 [data-theme='dark'] {
   color-scheme: dark;
-  --page: #0c1d17;
-  --tint: #11271f;
-  --ink: #e5f3eb;
-  --accent: #7fdba9;
-  --line: #274639;
-  --hero: #0a3f2d;
-  --hero-ink: #f1faf5;
-  --hero-accent: #9be3bb;
-  --steel: #a9bbb6;
-  --steel-light: #eef5f2;
-  --steel-dark: #6d827c;
-  --tube: #04150f;
-  --deep: #07130f;
-  --deep-ink: #e5f3eb;
-  --field: #11271f;
-  --field-line: #648f7b;
+  --page: #090d16;
+  --tint: #0e1424;
+  --ink: #f8fafc;
+  --accent: #38bdf8;
+  --line: #1f2937;
+  --hero: #0e1424;
+  --hero-glow:
+    radial-gradient(ellipse 80% 60% at 50% -20%, rgb(99 102 241 / 32%), transparent 70%),
+    radial-gradient(ellipse 60% 60% at 82% 45%, rgb(6 182 212 / 20%), transparent 65%);
+  --hero-ink: #f8fafc;
+  --hero-accent: #38bdf8;
+  --steel: #94a3b8;
+  --steel-light: #f8fafc;
+  --steel-dark: #64748b;
+  --tube: #6366f1;
+  --deep: #131c2e;
+  --deep-ink: #f8fafc;
+  --deep-accent: #38bdf8;
+  --field: #0e1424;
+  --field-line: #64748b;
+  --scan: 18%;
 }
 
 *,
@@ -75,7 +84,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-family: 'Anek Latin Variable', 'Anek Bangla Variable', system-ui, sans-serif;
+  font-family: 'Noto Serif Variable', 'Noto Serif Bengali Variable', Georgia, serif;
   font-size: 1.0625rem;
   line-height: 1.55;
 }
@@ -154,6 +163,53 @@ main {
 }
 
 // Off screen, a drawing's animations are removed, so they start again when it returns.
-.away svg * {
+.away * {
   animation: none !important;
+}
+
+// A faint pattern of medical icons behind a block. "round" fits whole tiles, so no icon is cut off.
+.pattern {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--pattern, var(--accent)) 11%, transparent);
+    mask: url('/pattern-care.svg') 0 0 / 200px 200px round;
+    pointer-events: none;
+  }
+
+  &.lab::before {
+    mask-image: url('/pattern-lab.svg');
+  }
+}
+
+// A soft light passes down the pattern with the scroll, like a scanner.
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pattern::before {
+      background-image: linear-gradient(
+        transparent,
+        color-mix(in srgb, var(--pattern, var(--accent)) var(--scan), transparent),
+        transparent
+      );
+      background-repeat: no-repeat;
+      background-size: 100% 18rem;
+      animation: scan linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes scan {
+  from {
+    background-position: 0 -18rem;
+  }
+
+  to {
+    background-position: 0 calc(100% + 18rem);
+  }
 }

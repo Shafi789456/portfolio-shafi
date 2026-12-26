@@ -8,8 +8,8 @@ import Stethoscope from './Stethoscope.astro';
 const { t } = useLang(Astro.currentLocale);
 ---
 
-<section class="hero">
-  <div class="wrap">
+<section class="hero pattern">
+  <div class="wrap" data-replay>
     <div>
       <h1>{t.name}</h1>
       <ul role="list">
@@ -18,7 +18,7 @@ const { t } = useLang(Astro.currentLocale);
       </ul>
       <a href="#contact"><Mail size={20} aria-hidden="true" />{t.contact.heading}</a>
     </div>
-    <div class="art" data-replay>
+    <div class="art">
       <Image
         class="photo"
         src={photo}
@@ -35,8 +35,10 @@ const { t } = useLang(Astro.currentLocale);
 
 <style lang="scss">
   .hero {
+    --pattern: var(--hero-accent);
+
     overflow: hidden;
-    background: var(--hero);
+    background: var(--hero-glow), var(--hero);
     color: var(--hero-ink);
   }
 
@@ -48,16 +50,15 @@ const { t } = useLang(Astro.currentLocale);
 
   h1 {
     margin: 0;
-    font-size: clamp(3.25rem, 18vw, 7rem);
-    font-stretch: 90%;
+    font-size: clamp(2.5rem, 13vw, 5.5rem);
     font-weight: 700;
-    line-height: 0.92;
-    letter-spacing: -0.035em;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
   }
 
   // Bangla letters have parts above and below the line, so they need more room.
   h1:lang(bn) {
-    font-size: clamp(3rem, 15vw, 6.5rem);
+    font-size: clamp(2.75rem, 14vw, 6rem);
     line-height: 1.2;
     letter-spacing: 0;
   }
@@ -118,6 +119,39 @@ const { t } = useLang(Astro.currentLocale);
     border-radius: 50%;
   }
 
+  // The text arrives one line after another while the stethoscope draws itself.
+  @media (prefers-reduced-motion: no-preference) {
+    h1 {
+      animation: arrive 0.7s ease-out backwards;
+    }
+
+    li,
+    a {
+      animation: arrive-faded 0.6s 0.25s ease-out backwards;
+    }
+
+    li + li {
+      animation-delay: 0.4s;
+    }
+
+    a {
+      animation-delay: 0.55s;
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      transform: translateX(-1rem);
+    }
+  }
+
+  @keyframes arrive-faded {
+    from {
+      opacity: 0;
+      transform: translateX(-1rem);
+    }
+  }
+
   @media (min-width: 48rem) {
     .wrap {
       grid-template-columns: 1.7fr 1fr;
@@ -126,11 +160,11 @@ const { t } = useLang(Astro.currentLocale);
     }
 
     h1 {
-      font-size: clamp(4.5rem, 10.5vw, 9rem);
+      font-size: clamp(3.5rem, 7.8vw, 6.75rem);
     }
 
     h1:lang(bn) {
-      font-size: clamp(4rem, 8.5vw, 7.5rem);
+      font-size: clamp(3.75rem, 8vw, 7rem);
     }
 
     .art {

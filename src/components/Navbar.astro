@@ -56,6 +56,14 @@ const { t, home } = useLang(Astro.currentLocale);
     text-decoration: none;
   }
 
+  // Keeps the name on one line beside the buttons on small phones.
+  @media (max-width: 27.99rem) {
+    .home {
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+  }
+
   ul {
     margin: 0;
     padding: 0;
@@ -79,6 +87,11 @@ const { t, home } = useLang(Astro.currentLocale);
       align-items: center;
       gap: 0.4rem;
       margin-right: -0.6rem;
+
+      :global(svg) {
+        flex: none;
+        margin: 0;
+      }
     }
 
     nav {
