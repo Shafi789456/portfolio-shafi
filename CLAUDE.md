@@ -27,7 +27,7 @@ Run `check` and `build` before every commit. Keep TypeScript on version 6 until 
 
 ## Design
 
-- It must look like a doctor's site: surgical-scrubs green and white, with the stethoscope in the hero and a faint, animated medical drawing in each section (under the heading on wide screens, never cut off). No pink or pinkish colours.
+- It must look like a doctor's site: surgical-scrubs green and white, with Shafi's photo in the hero, framed by a stethoscope and a faint, animated medical drawing in each section (under the heading on wide screens, never cut off). No pink or pinkish colours.
 - Dark is the default theme. The button switches to light, and the choice is saved.
 - Colours are CSS variables in `src/styles/global.scss`. Set both the light and dark values, and don't write colours in components.
 - `scripts/scroll.ts` runs the scroll animations. Add `data-reveal` to anything that should appear as it scrolls into view. Everything must still show without scripts and with reduced motion.
@@ -37,6 +37,7 @@ Run `check` and `build` before every commit. Keep TypeScript on version 6 until 
 
 ## Files to know
 
+- `src/assets/shafi.jpg`: his photo, cropped to 4:5. The stethoscope frame is drawn for that shape.
 - `src/layouts/Base.astro`: the shell of every page, with the meta tags, theme script and Vercel Analytics.
 - `src/components/SectionIcon.astro`: the icon of each section. A new section needs one here and a drawing in `Watermark.astro`.
 - `public/og-cover.png`: the 1200 × 630 preview image for shared links. It shows his name and college, so redo it if those change.

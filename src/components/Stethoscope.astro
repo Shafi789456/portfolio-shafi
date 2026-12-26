@@ -1,44 +1,48 @@
 ---
-// Drawn as lines, so the tubing can draw itself when the page opens.
+// Frames a 4:5 photo: the tubing runs around its edge and ends in the chest piece.
+// Drawn as lines, so it can draw itself when the page opens.
 ---
 
-<svg viewBox="0 0 400 510" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg viewBox="0 0 400 500" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <g class="metal">
-    <path pathLength="1" d="M112 44C92 122 118 196 180 236"></path>
-    <path pathLength="1" d="M248 44C268 122 242 196 180 236"></path>
+    <path pathLength="1" d="M66 -104C50 -70 82 -44 120 -30"></path>
+    <path pathLength="1" d="M174 -104C190 -70 158 -44 120 -30"></path>
   </g>
-  <path class="tube" pathLength="1" d="M180 236C180 306 92 326 92 404C92 462 138 496 196 496C280 496 320 430 320 342"></path>
+  <path class="tube" pathLength="1" d="M120 -30V-20Q120 0 100 0H28Q0 0 0 28V472Q0 500 28 500H372Q400 500 400 472V430"></path>
   <g class="tips">
-    <path d="M114 40L126 24"></path>
-    <path d="M246 40L234 24"></path>
+    <path d="M67 -106L76 -119"></path>
+    <path d="M173 -106L164 -119"></path>
   </g>
   <g class="chest">
-    <circle class="pulse" cx="320" cy="290" r="54"></circle>
-    <circle class="rim" cx="320" cy="290" r="50"></circle>
-    <circle class="face" cx="320" cy="290" r="36"></circle>
-    <path class="beat" pathLength="1" d="M294 291H307L313 278L322 304L329 291H346"></path>
+    <circle class="pulse" cx="400" cy="385" r="48"></circle>
+    <circle class="rim" cx="400" cy="385" r="44"></circle>
+    <circle class="face" cx="400" cy="385" r="32"></circle>
+    <path class="beat" pathLength="1" d="M377 386H389L394 374L402 397L408 386H423"></path>
   </g>
 </svg>
 
 <style lang="scss">
   svg {
-    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     overflow: visible;
   }
 
   .metal {
     stroke: var(--steel);
-    stroke-width: 9;
+    stroke-width: 8;
   }
 
   .tube {
     stroke: var(--tube);
-    stroke-width: 17;
+    stroke-width: 14;
   }
 
   .tips {
     stroke: var(--tube);
-    stroke-width: 19;
+    stroke-width: 16;
   }
 
   .rim {
@@ -58,7 +62,7 @@
     stroke: var(--steel);
     stroke-width: 3;
     opacity: 0;
-    transform-origin: 320px 290px;
+    transform-origin: 400px 385px;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -74,7 +78,7 @@
     }
 
     .chest {
-      transform-origin: 320px 290px;
+      transform-origin: 400px 385px;
       animation: attach 0.35s 1.45s ease-out backwards;
     }
 
