@@ -1,24 +1,33 @@
 [
   {
-    "id": "ndc-centum",
+    "id": "ndc-sentup-1",
     "group": "academic",
     "order": 1,
-    "title": { "en": "Centum 1 and Centum 2", "bn": "সেন্টাম ১ ও সেন্টাম ২" },
-    "detail": { "en": "41st and 47th place", "bn": "৪১তম ও ৪৭তম স্থান" },
+    "title": { "en": "Sentup-1", "bn": "সেন্টআপ-১" },
+    "detail": { "en": "41st place", "bn": "৪১তম স্থান" },
     "note": { "en": "Notre Dame College, Dhaka", "bn": "নটর ডেম কলেজ, ঢাকা" },
-    "date": "2023/2024"
+    "date": "2023"
+  },
+  {
+    "id": "ndc-sentup-2",
+    "group": "academic",
+    "order": 2,
+    "title": { "en": "Sentup-2", "bn": "সেন্টআপ-২" },
+    "detail": { "en": "47th place", "bn": "৪৭তম স্থান" },
+    "note": { "en": "Notre Dame College, Dhaka", "bn": "নটর ডেম কলেজ, ঢাকা" },
+    "date": "2024"
   },
   {
     "id": "ndc-attendance",
     "group": "academic",
-    "order": 2,
+    "order": 3,
     "title": { "en": "Perfect attendance certificate", "bn": "শতভাগ উপস্থিতির সনদ" },
     "note": { "en": "Notre Dame College, Dhaka", "bn": "নটর ডেম কলেজ, ঢাকা" }
   },
   {
     "id": "class-10",
     "group": "academic",
-    "order": 3,
+    "order": 4,
     "title": { "en": "1st position in class 10", "bn": "দশম শ্রেণিতে প্রথম স্থান" },
     "detail": { "en": "Test, preparatory test and final model test", "bn": "টেস্ট, প্রিপারেটরি টেস্ট ও ফাইনাল মডেল টেস্ট" },
     "note": { "en": "Rajuk Uttara Model College", "bn": "রাজউক উত্তরা মডেল কলেজ" },
@@ -27,7 +36,7 @@
   {
     "id": "class-3",
     "group": "academic",
-    "order": 4,
+    "order": 5,
     "title": { "en": "1st position in class 3", "bn": "তৃতীয় শ্রেণিতে প্রথম স্থান" },
     "note": { "en": "Kids Campus School", "bn": "কিডস ক্যাম্পাস স্কুল" },
     "date": "2015"
@@ -35,21 +44,21 @@
   {
     "id": "best-performance-2015",
     "group": "academic",
-    "order": 5,
+    "order": 6,
     "title": { "en": "Best class performance award", "bn": "সেরা ক্লাস পারফরম্যান্স পুরস্কার" },
     "date": "2015-06-27"
   },
   {
     "id": "attendance-2015",
     "group": "academic",
-    "order": 6,
+    "order": 7,
     "title": { "en": "Perfect attendance", "bn": "শতভাগ উপস্থিতি" },
     "date": "2015-06-27"
   },
   {
     "id": "class-1",
     "group": "academic",
-    "order": 7,
+    "order": 8,
     "title": { "en": "2nd position in class 1", "bn": "প্রথম শ্রেণিতে দ্বিতীয় স্থান" },
     "note": { "en": "Kids Campus School", "bn": "কিডস ক্যাম্পাস স্কুল" },
     "date": "2013-06-30"
@@ -57,7 +66,7 @@
   {
     "id": "kids-campus-art",
     "group": "academic",
-    "order": 8,
+    "order": 9,
     "title": { "en": "Annual art competition", "bn": "বার্ষিক চিত্রাঙ্কন প্রতিযোগিতা" },
     "detail": { "en": "1st in 2013, 2nd in 2014 and 1st in 2015", "bn": "২০১৩ সালে ১ম, ২০১৪ সালে ২য় ও ২০১৫ সালে ১ম" },
     "note": { "en": "Kids Campus School", "bn": "কিডস ক্যাম্পাস স্কুল" }
