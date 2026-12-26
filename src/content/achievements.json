@@ -213,7 +213,8 @@
     "order": 2,
     "title": { "en": "Retina Biology Olympiad", "bn": "রেটিনা বায়োলজি অলিম্পিয়াড" },
     "detail": { "en": "1st in Uttara zone, 18th in the country", "bn": "উত্তরা জোনে ১ম, সারা দেশে ১৮তম" },
-    "note": { "en": "Retina", "bn": "রেটিনা" }
+    "note": { "en": "Retina", "bn": "রেটিনা" },
+    "date": "2022"
   },
   {
     "id": "biology-nano-olympiad",
