@@ -1,0 +1,115 @@
+---
+// His name, written letter by letter when the page opens. The outlines are made by
+// tools/name-outlines.py and lie exactly over the real text, which takes over at the end.
+import outlines from '../data/name-outlines.json';
+import { useLang } from '../i18n';
+
+const { lang, t } = useLang(Astro.currentLocale);
+const { name, words } = outlines[lang];
+if (name !== t.name) throw new Error('The name has changed. Run tools/name-outlines.py again.');
+
+const count = words.reduce((sum, { letters }) => sum + letters.length, 0);
+let index = 0;
+---
+
+<h1 style={`--count: ${count}`}>
+  {
+    words.map(({ text, letters }) => (
+      <Fragment>
+        <span class="word"><svg viewBox="0 -500 1000 500" aria-hidden="true">{letters.map((d) => <path pathLength="1" d={d} style={`--i: ${index++}`} />)}</svg><span class="text">{text}</span></span>{' '}
+      </Fragment>
+    ))
+  }
+</h1>
+
+<style lang="scss">
+  h1 {
+    --step: 0.13s;
+    --end: calc(var(--count) * var(--step) + 0.9s);
+
+    margin: 0;
+    font-size: clamp(2.5rem, 13vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  // Bangla letters have parts above and below the line, so they need more room.
+  h1:lang(bn) {
+    font-size: clamp(2.75rem, 14vw, 6rem);
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .word {
+    white-space: nowrap;
+  }
+
+  // One em wide, standing on the line the text stands on, and taking up no room.
+  svg {
+    width: 1em;
+    height: 0.5em;
+    margin-right: -1em;
+    overflow: visible;
+    vertical-align: baseline;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 0;
+    stroke-linejoin: round;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (min-width: 48rem) {
+    h1 {
+      font-size: clamp(3.5rem, 7.8vw, 6.75rem);
+    }
+
+    h1:lang(bn) {
+      font-size: clamp(3.75rem, 8vw, 7rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    svg {
+      animation: name-outline var(--end) step-end;
+    }
+
+    .text {
+      animation: name-text var(--end) step-end;
+    }
+
+    path {
+      stroke-dasharray: 1;
+      animation:
+        name-draw 0.8s calc(var(--i) * var(--step)) ease-in-out backwards,
+        name-fill 0.4s calc(var(--i) * var(--step) + 0.5s) ease-out backwards;
+    }
+  }
+
+  @keyframes name-outline {
+    from {
+      opacity: 1;
+    }
+  }
+
+  @keyframes name-text {
+    from {
+      color: transparent;
+    }
+  }
+
+  @keyframes name-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  // The outline thins away as the letter fills, so it ends at the weight of the text.
+  @keyframes name-fill {
+    from {
+      fill-opacity: 0;
+      stroke-width: 12;
+    }
+  }
+</style>
