@@ -1,0 +1,48 @@
+---
+import { useLang } from '../i18n';
+import MoreButton from './MoreButton.astro';
+
+const { t } = useLang(Astro.currentLocale);
+---
+
+<ul id="about-more" role="list">
+  {
+    t.moreAbout.map(({ title, text }) => (
+      <li data-reveal>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))
+  }
+</ul>
+<MoreButton controls="about-more" more={t.viewMoreAbout} fewer={t.viewLess} shown={0} />
+
+<style lang="scss">
+  ul {
+    display: grid;
+    gap: 1.75rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // The parts behind the button still print.
+  @media print {
+    li[hidden] {
+      display: block;
+    }
+  }
+
+  h3 {
+    margin: 0 0 0.25rem;
+    color: var(--accent);
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+</style>

@@ -7,6 +7,26 @@ export const en = {
   location: 'Uttara, Dhaka',
   about:
     'Samsul Alam Shafi is a third-year MBBS student at Sir Salimullah Medical College. Becoming a doctor is his dream, and he is now working towards it. He lives in Uttara, Dhaka.',
+  moreAbout: [
+    {
+      title: 'School and college',
+      text: 'He went to Kids Campus School as a child. He passed his SSC from Rajuk Uttara Model College in 2022 and his HSC from Notre Dame College, Dhaka in 2024, with a GPA of 5.00 in both. He then began his MBBS in the 2024–25 session.'
+    },
+    {
+      title: 'Olympiads',
+      text: 'He was 2nd runner-up in both the regional and national rounds of the Bangladesh Biology Olympiad in 2023. In 2024 he reached the final round of the 13th Bangladesh Chemistry Olympiad.'
+    },
+    {
+      title: 'Research',
+      text: 'In 2026 he won the best undergraduate researcher award at the conference of the South Asian Association of Physiologists. He was also named best campus ambassador of its undergraduate wing.'
+    },
+    {
+      title: 'Outside his studies',
+      text: 'He has won prizes for acting, photography, recitation and poem writing. They include 1st place in acting at Sir Salimullah Medical College in 2026 and a best photographer award in 2025.'
+    }
+  ],
+  viewMoreAbout: 'View more about Shafi',
+  viewLess: 'View less',
 
   sections: {
     about: 'About',

@@ -1,8 +1,9 @@
 ---
-import { BookOpen, ChevronDown, Drama, Medal, Microscope, School, Star } from '@lucide/astro';
+import { BookOpen, Drama, Medal, Microscope, School, Star } from '@lucide/astro';
 import type { AchievementGroupId } from '../data/site';
 import { useLang } from '../i18n';
 import EntryList from './EntryList.astro';
+import MoreButton from './MoreButton.astro';
 
 interface Props {
   id: AchievementGroupId;
@@ -38,26 +39,16 @@ const viewMore = t.viewMore.replace('{count}', new Intl.NumberFormat(lang === 'b
   <EntryList id={`${id}-list`} entries={entries} heading="h4" />
   {
     more > 0 && (
-      <button
-        type="button"
-        hidden
-        aria-expanded="false"
-        aria-controls={`${id}-list`}
-        aria-describedby={`${id}-title`}
-        data-more={viewMore}
-        data-fewer={t.viewFewer}
-        data-shown={shown}
-      >
-        <span>{viewMore}</span>
-        <ChevronDown size={20} aria-hidden="true" />
-      </button>
+      <MoreButton
+        controls={`${id}-list`}
+        describedBy={`${id}-title`}
+        more={viewMore}
+        fewer={t.viewFewer}
+        shown={shown}
+      />
     )
   }
 </div>
-
-<script>
-  import '../scripts/more';
-</script>
 
 <style lang="scss">
   .group ~ .group {
@@ -88,45 +79,5 @@ const viewMore = t.viewMore.replace('{count}', new Intl.NumberFormat(lang === 'b
   p {
     grid-column: 1 / -1;
     margin: 0;
-  }
-
-  button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    margin-top: 0.5rem;
-    padding: 0.5rem 1.125rem;
-    border: 2px solid var(--accent);
-    border-radius: 0.375rem;
-    background: var(--page);
-    color: var(--accent);
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-
-    &[hidden] {
-      display: none;
-    }
-
-    &:hover {
-      background: var(--tint);
-    }
-
-    &[aria-expanded='true'] svg {
-      transform: rotate(180deg);
-    }
-  }
-
-  @media print {
-    button {
-      display: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    button svg {
-      transition: transform 0.3s ease-out;
-    }
   }
 </style>

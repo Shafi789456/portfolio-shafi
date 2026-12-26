@@ -5,6 +5,7 @@ import Contact from '../../components/Contact.astro';
 import EcgLine from '../../components/EcgLine.astro';
 import EntryList from '../../components/EntryList.astro';
 import Hero from '../../components/Hero.astro';
+import MoreAbout from '../../components/MoreAbout.astro';
 import Section from '../../components/Section.astro';
 import { achievementGroups } from '../../data/site';
 import { useLang } from '../../i18n';
@@ -58,6 +59,7 @@ const groups = achievementGroups
   <Hero />
   <Section id="about" title={t.sections.about}>
     <p class="lead" data-reveal>{t.about}</p>
+    <MoreAbout />
     <EcgLine />
   </Section>
   <Section id="education" title={t.sections.education}>

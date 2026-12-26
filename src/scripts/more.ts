@@ -1,5 +1,5 @@
-// Each group of achievements shows its first entries, and a button shows the rest. They are only
-// hidden from here, so every entry shows if this script doesn't run.
+// A list shows its first entries, or none, and a button shows the rest. They are only hidden from
+// here, so every entry shows if this script doesn't run.
 document.querySelectorAll<HTMLButtonElement>('button[data-more]').forEach((button) => {
   const list = document.getElementById(button.getAttribute('aria-controls')!)!;
   const label = button.querySelector('span')!;
