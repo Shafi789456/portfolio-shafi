@@ -1,9 +1,9 @@
 ---
 import { Brain, HeartPulse, Microscope, Stethoscope } from '@lucide/astro';
-import type { sections } from '../data/site';
+import type { SectionId } from '../data/site';
 
 interface Props {
-  id: (typeof sections)[number]['id'];
+  id: SectionId;
 }
 
 const drawings = {

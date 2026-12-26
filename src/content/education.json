@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ssmc",
+    "order": 1,
+    "title": { "en": "Sir Salimullah Medical College", "bn": "স্যার সলিমুল্লাহ মেডিকেল কলেজ" },
+    "detail": { "en": "MBBS, session 2024–25", "bn": "এমবিবিএস, সেশন ২০২৪–২৫" },
+    "note": { "en": "3rd year at present", "bn": "বর্তমানে ৩য় বর্ষ" }
+  },
+  {
+    "id": "ndc",
+    "order": 2,
+    "title": { "en": "Notre Dame College, Dhaka", "bn": "নটর ডেম কলেজ, ঢাকা" },
+    "detail": { "en": "Higher Secondary School Certificate, 2024", "bn": "উচ্চ মাধ্যমিক সার্টিফিকেট, ২০২৪" },
+    "note": { "en": "GPA 5.00", "bn": "জিপিএ ৫.০০" }
+  },
+  {
+    "id": "rumc",
+    "order": 3,
+    "title": { "en": "Rajuk Uttara Model College", "bn": "রাজউক উত্তরা মডেল কলেজ" },
+    "detail": { "en": "Secondary School Certificate, 2022", "bn": "মাধ্যমিক স্কুল সার্টিফিকেট, ২০২২" },
+    "note": { "en": "GPA 5.00", "bn": "জিপিএ ৫.০০" }
+  }
+]

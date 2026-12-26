@@ -1,0 +1,42 @@
+[
+  {
+    "id": "bdcho-2024",
+    "order": 1,
+    "title": { "en": "13th Bangladesh Chemistry Olympiad", "bn": "১৩তম বাংলাদেশ রসায়ন অলিম্পিয়াড" },
+    "detail": { "en": "Reached the final round", "bn": "চূড়ান্ত পর্বে অংশগ্রহণ" },
+    "date": "2024-05"
+  },
+  {
+    "id": "bdbo-2023-national",
+    "order": 2,
+    "title": { "en": "Bangladesh Biology Olympiad, national round", "bn": "বাংলাদেশ জীববিজ্ঞান অলিম্পিয়াড, জাতীয় পর্ব" },
+    "detail": { "en": "2nd runner-up", "bn": "দ্বিতীয় রানার-আপ" },
+    "date": "2023-05"
+  },
+  {
+    "id": "bdbo-2023-regional",
+    "order": 3,
+    "title": { "en": "Bangladesh Biology Olympiad, regional round", "bn": "বাংলাদেশ জীববিজ্ঞান অলিম্পিয়াড, আঞ্চলিক পর্ব" },
+    "detail": { "en": "2nd runner-up", "bn": "দ্বিতীয় রানার-আপ" },
+    "date": "2023-03"
+  },
+  {
+    "id": "bdmo-2023",
+    "order": 4,
+    "title": { "en": "Bangladesh Mathematical Olympiad", "bn": "বাংলাদেশ গণিত অলিম্পিয়াড" },
+    "detail": { "en": "Reached the regional round", "bn": "আঞ্চলিক পর্বে অংশগ্রহণ" },
+    "date": "2023-01"
+  },
+  {
+    "id": "bricm",
+    "order": 5,
+    "title": { "en": "BRICM Chemical Metrology Olympiad", "bn": "বিআরআইসিএম কেমিক্যাল মেট্রোলজি অলিম্পিয়াড" },
+    "detail": { "en": "Took part in the first round", "bn": "প্রথম রাউন্ডে অংশগ্রহণ" }
+  },
+  {
+    "id": "ssmc-acting",
+    "order": 6,
+    "title": { "en": "Acting, Sir Salimullah Medical College", "bn": "অভিনয়, স্যার সলিমুল্লাহ মেডিকেল কলেজ" },
+    "detail": { "en": "1st place", "bn": "প্রথম স্থান" }
+  }
+]

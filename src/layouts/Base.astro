@@ -1,34 +1,63 @@
 ---
 import '@fontsource-variable/anek-latin/wdth.css';
+import '@fontsource-variable/anek-bangla/wght.css';
+import banglaFont from '@fontsource-variable/anek-bangla/files/anek-bangla-bengali-wght-normal.woff2?url';
+import latinFont from '@fontsource-variable/anek-latin/files/anek-latin-latin-wdth-normal.woff2?url';
 import '../styles/global.scss';
 import Analytics from '@vercel/analytics/astro';
+import photo from '../assets/shafi.jpg';
 import Footer from '../components/Footer.astro';
 import Navbar from '../components/Navbar.astro';
-import { site } from '../data/site';
+import { languages, useLang } from '../i18n';
 
 interface Props {
+  /** Leave out on the home pages. */
   title?: string;
-  description?: string;
 }
 
-const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : site.name;
-const preview = new URL('/og-cover.png', Astro.site);
+const { title } = Astro.props;
+const { lang, t, home, other } = useLang(Astro.currentLocale);
+const fullTitle = title ? `${title} | ${t.name}` : t.name;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t.name,
+  description: t.description,
+  url: absolute(home),
+  image: absolute(photo.src),
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Sir Salimullah Medical College' }
+};
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={t.description} />
+    {
+      title ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={absolute(home)} />
+          <link rel="alternate" hreflang={lang} href={absolute(home)} />
+          <link rel="alternate" hreflang={other.lang} href={absolute(other.home)} />
+          <link rel="alternate" hreflang="x-default" href={absolute(languages.en.home)} />
+          <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+        </>
+      )
+    }
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={lang === 'bn' ? 'bn_BD' : 'en_GB'} />
+    <meta property="og:site_name" content={t.name} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-    <meta property="og:image" content={preview} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={absolute(home)} />
+    <meta property="og:image" content={absolute('/og-cover.png')} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Samsul Alam Shafi, medical student at Sir Salimullah Medical College, Dhaka, beside a stethoscope" />
@@ -36,6 +65,7 @@ const preview = new URL('/og-cover.png', Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" as="font" type="font/woff2" href={lang === 'bn' ? banglaFont : latinFont} crossorigin />
     <script is:inline>
       // Runs before the page draws, so a saved light theme never flashes dark.
       try {
@@ -44,7 +74,7 @@ const preview = new URL('/og-cover.png', Astro.site);
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{t.skip}</a>
     <Navbar />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />
