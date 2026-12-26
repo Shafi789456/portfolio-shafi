@@ -26,18 +26,22 @@ Add a block to `src/content/achievements.json`:
 ```json
 {
   "id": "short-unique-name",
-  "order": 7,
+  "group": "cultural",
+  "order": 2,
   "title": { "en": "Name of the event", "bn": "অনুষ্ঠানের নাম" },
   "detail": { "en": "1st place", "bn": "প্রথম স্থান" },
+  "note": { "en": "Name of the college", "bn": "কলেজের নাম" },
   "date": "2026-12"
 }
 ```
 
-- `order` sets its place in the list. The lowest number comes first.
-- `date` is the year and month. The site writes it out in each language. Leave the line out if the date isn't known.
+- `group` is `academic`, `cultural`, `olympiad`, `coaching`, `research` or `miscellaneous`. A group shows on the page once it has an entry.
+- `order` sets its place in the group. The lowest number comes first. The first three always show, and the rest open with the "View more" button, so give the best ones the lowest numbers.
+- `detail` is the result and `note` is the school or college. Leave out either one if there is nothing to say.
+- `date` can be a year (`2026`), a month (`2026-12`), a day (`2026-12-26`) or two years (`2023/2024`). The site writes it out in each language. Leave the line out if the date isn't known.
 - Put a comma between blocks, but not after the last one.
 
-Education entries work the same way, with a `note` for the last line, such as the GPA, and no `date`.
+Education entries are similar, but have no `group` or `date`, and always need a `detail` and a `note`, such as the GPA.
 
 ## Each new year of study
 

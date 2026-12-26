@@ -16,6 +16,17 @@ export const bn: Texts = {
     contact: 'যোগাযোগ'
   },
 
+  achievementGroups: {
+    academic: { title: 'একাডেমিক', about: 'স্কুল ও কলেজের ফলাফল ও পুরস্কার।' },
+    cultural: { title: 'সাংস্কৃতিক', about: 'অভিনয়, ফটোগ্রাফি, বই পড়া, আবৃত্তি, লেখা ও কথা বলা।' },
+    olympiad: { title: 'অলিম্পিয়াড', about: 'বিজ্ঞান, গণিত ও চিকিৎসাবিদ্যার জাতীয় ও আঞ্চলিক প্রতিযোগিতা।' },
+    coaching: { title: 'কোচিং সেন্টার', about: 'কোচিং সেন্টার আয়োজিত প্রতিযোগিতা ও পরীক্ষা।' },
+    research: { title: 'গবেষণা', about: 'আন্ডারগ্র্যাজুয়েট গবেষণার পুরস্কার।' },
+    miscellaneous: { title: 'অন্যান্য', about: 'অন্যান্য অর্জন।' }
+  },
+  viewMore: 'আরও {count}টি দেখুন',
+  viewFewer: 'কম দেখুন',
+
   skip: 'মূল অংশে যান',
   mainMenu: 'প্রধান মেনু',
   menu: 'মেনু',

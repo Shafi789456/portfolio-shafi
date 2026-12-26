@@ -1,10 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
+import AchievementGroup from '../../components/AchievementGroup.astro';
 import Contact from '../../components/Contact.astro';
 import EcgLine from '../../components/EcgLine.astro';
 import EntryList from '../../components/EntryList.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
+import { achievementGroups } from '../../data/site';
 import { useLang } from '../../i18n';
 import Base from '../../layouts/Base.astro';
 
@@ -12,11 +14,23 @@ import Base from '../../layouts/Base.astro';
 export const getStaticPaths = () => [{ params: { lang: undefined } }, { params: { lang: 'bn' } }];
 
 const { lang, t } = useLang(Astro.currentLocale);
-const month = new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC'
-});
+const locale = lang === 'bn' ? 'bn-BD' : 'en-GB';
+
+/** Writes a date from achievements.json in words, as exactly as it is given. */
+const inWords = (date: string) =>
+  date
+    .split('/')
+    .map((part) => {
+      const [, month, day] = part.split('-');
+      return new Intl.DateTimeFormat(locale, {
+        year: 'numeric',
+        month: month && 'long',
+        day: day && 'numeric',
+        timeZone: 'UTC'
+      } as Intl.DateTimeFormatOptions).format(new Date(part));
+    })
+    .join('–');
+
 const inOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
 
 const education = (await getCollection('education')).sort(inOrder).map(({ data }) => ({
@@ -24,11 +38,20 @@ const education = (await getCollection('education')).sort(inOrder).map(({ data }
   detail: data.detail[lang],
   note: data.note[lang]
 }));
-const achievements = (await getCollection('achievements')).sort(inOrder).map(({ data }) => ({
-  title: data.title[lang],
-  detail: data.detail[lang],
-  when: data.date && month.format(new Date(data.date))
-}));
+const achievements = (await getCollection('achievements')).sort(inOrder);
+const groups = achievementGroups
+  .map((id) => ({
+    id,
+    entries: achievements
+      .filter(({ data }) => data.group === id)
+      .map(({ data }) => ({
+        title: data.title[lang],
+        detail: data.detail?.[lang],
+        note: data.note?.[lang],
+        when: data.date && inWords(data.date)
+      }))
+  }))
+  .filter(({ entries }) => entries.length > 0);
 ---
 
 <Base>
@@ -41,7 +64,9 @@ const achievements = (await getCollection('achievements')).sort(inOrder).map(({ 
     <EntryList entries={education} timeline />
   </Section>
   <Section id="achievements" title={t.sections.achievements}>
-    <EntryList entries={achievements} />
+    {
+      groups.map((group) => <AchievementGroup {...group} />)
+    }
   </Section>
   <Section id="contact" title={t.contact.heading}>
     <Contact />

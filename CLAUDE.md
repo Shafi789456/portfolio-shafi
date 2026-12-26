@@ -25,7 +25,7 @@ Run `check` and `build` before every commit. Keep TypeScript on version 6 until 
 - His name in Bangla is সামছুল আলম শাফি, as the user spelled it.
 - Never publish anything that could identify a patient, including in photos.
 - The site is in English (`/`) and Bangla (`/bn/`). Every text needs both. Page texts are in `src/i18n/en.ts` and `bn.ts`; a text missing from `bn.ts` fails the type check.
-- `src/data/site.ts` holds the one list of sections. A new section also needs its title in `src/i18n` and a place in `src/pages/[...lang]/index.astro`.
+- `src/data/site.ts` holds the one list of sections and the groups of achievements (academic, cultural, olympiad, coaching, research, miscellaneous; an empty group is hidden). A new group also needs a title and a short text in `src/i18n` and an icon in `AchievementGroup.astro`, which shows three entries and puts the rest behind a "View more" button. A new section also needs its title in `src/i18n` and a place in `src/pages/[...lang]/index.astro`.
 - `src/content/education.json` and `achievements.json` hold those lists, checked by `src/content.config.ts`. His MBBS year is in `education.json`, `en.ts` and `bn.ts`, so change all three each year. The user's source notes are in `docs/`, which is private and must not be committed.
 - `src/data/contact.ts` holds the email, phone number (calls and WhatsApp) and Web3Forms key. Use only details the user gives for Shafi, never the user's own.
 

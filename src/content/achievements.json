@@ -1,6 +1,160 @@
 [
   {
+    "id": "ndc-sentup-1",
+    "group": "academic",
+    "order": 1,
+    "title": { "en": "Sentup-1", "bn": "সেন্টআপ-১" },
+    "detail": { "en": "41st place", "bn": "৪১তম স্থান" },
+    "note": { "en": "Notre Dame College, Dhaka", "bn": "নটর ডেম কলেজ, ঢাকা" },
+    "date": "2023"
+  },
+  {
+    "id": "ndc-sentup-2",
+    "group": "academic",
+    "order": 2,
+    "title": { "en": "Sentup-2", "bn": "সেন্টআপ-২" },
+    "detail": { "en": "47th place", "bn": "৪৭তম স্থান" },
+    "note": { "en": "Notre Dame College, Dhaka", "bn": "নটর ডেম কলেজ, ঢাকা" },
+    "date": "2024"
+  },
+  {
+    "id": "class-10",
+    "group": "academic",
+    "order": 3,
+    "title": { "en": "1st position in class 10", "bn": "দশম শ্রেণিতে প্রথম স্থান" },
+    "detail": { "en": "Test, preparatory test and final model test", "bn": "টেস্ট, প্রিপারেটরি টেস্ট ও ফাইনাল মডেল টেস্ট" },
+    "note": { "en": "Rajuk Uttara Model College", "bn": "রাজউক উত্তরা মডেল কলেজ" },
+    "date": "2022"
+  },
+  {
+    "id": "ndc-attendance",
+    "group": "academic",
+    "order": 4,
+    "title": { "en": "Perfect attendance certificate", "bn": "শতভাগ উপস্থিতির সনদ" },
+    "note": { "en": "Notre Dame College, Dhaka", "bn": "নটর ডেম কলেজ, ঢাকা" }
+  },
+  {
+    "id": "class-3",
+    "group": "academic",
+    "order": 5,
+    "title": { "en": "1st position in class 3", "bn": "তৃতীয় শ্রেণিতে প্রথম স্থান" },
+    "note": { "en": "Kids Campus School", "bn": "কিডস ক্যাম্পাস স্কুল" },
+    "date": "2015"
+  },
+  {
+    "id": "best-performance-2015",
+    "group": "academic",
+    "order": 6,
+    "title": { "en": "Best class performance award", "bn": "সেরা ক্লাস পারফরম্যান্স পুরস্কার" },
+    "date": "2015-06-27"
+  },
+  {
+    "id": "attendance-2015",
+    "group": "academic",
+    "order": 7,
+    "title": { "en": "Perfect attendance", "bn": "শতভাগ উপস্থিতি" },
+    "date": "2015-06-27"
+  },
+  {
+    "id": "class-1",
+    "group": "academic",
+    "order": 8,
+    "title": { "en": "2nd position in class 1", "bn": "প্রথম শ্রেণিতে দ্বিতীয় স্থান" },
+    "note": { "en": "Kids Campus School", "bn": "কিডস ক্যাম্পাস স্কুল" },
+    "date": "2013-06-30"
+  },
+  {
+    "id": "kids-campus-art",
+    "group": "academic",
+    "order": 9,
+    "title": { "en": "Annual art competition", "bn": "বার্ষিক চিত্রাঙ্কন প্রতিযোগিতা" },
+    "detail": { "en": "1st in 2013, 2nd in 2014 and 1st in 2015", "bn": "২০১৩ সালে ১ম, ২০১৪ সালে ২য় ও ২০১৫ সালে ১ম" },
+    "note": { "en": "Kids Campus School", "bn": "কিডস ক্যাম্পাস স্কুল" }
+  },
+  {
+    "id": "ssmc-acting",
+    "group": "cultural",
+    "order": 1,
+    "title": { "en": "Acting, Sir Salimullah Medical College", "bn": "অভিনয়, স্যার সলিমুল্লাহ মেডিকেল কলেজ" },
+    "detail": { "en": "1st place", "bn": "প্রথম স্থান" },
+    "date": "2026"
+  },
+  {
+    "id": "photography",
+    "group": "cultural",
+    "order": 2,
+    "title": { "en": "Photography", "bn": "ফটোগ্রাফি" },
+    "detail": { "en": "Best photographer award", "bn": "সেরা ফটোগ্রাফার পুরস্কার" },
+    "date": "2025"
+  },
+  {
+    "id": "bsk-2024",
+    "group": "cultural",
+    "order": 3,
+    "title": { "en": "Bishwo Shahitto Kendro Obhinondon Award", "bn": "বিশ্ব সাহিত্য কেন্দ্র অভিনন্দন পুরস্কার" },
+    "note": { "en": "Notre Dame College, Dhaka", "bn": "নটর ডেম কলেজ, ঢাকা" },
+    "date": "2024"
+  },
+  {
+    "id": "ten-minute-school-spoken",
+    "group": "cultural",
+    "order": 4,
+    "title": { "en": "Online spoken English course", "bn": "অনলাইন স্পোকেন ইংলিশ কোর্স" },
+    "detail": { "en": "Completed", "bn": "সম্পন্ন" },
+    "note": { "en": "10 Minute School", "bn": "টেন মিনিট স্কুল" },
+    "date": "2024"
+  },
+  {
+    "id": "english-recitation",
+    "group": "cultural",
+    "order": 5,
+    "title": { "en": "English recitation", "bn": "ইংরেজি আবৃত্তি" },
+    "detail": { "en": "3rd place", "bn": "তৃতীয় স্থান" },
+    "date": "2021"
+  },
+  {
+    "id": "bangla-recitation",
+    "group": "cultural",
+    "order": 6,
+    "title": { "en": "Bangla recitation", "bn": "বাংলা আবৃত্তি" },
+    "detail": { "en": "6th place", "bn": "ষষ্ঠ স্থান" },
+    "date": "2021"
+  },
+  {
+    "id": "british-council",
+    "group": "cultural",
+    "order": 7,
+    "title": { "en": "Spoken English course", "bn": "স্পোকেন ইংলিশ কোর্স" },
+    "detail": { "en": "Best debater", "bn": "সেরা বিতার্কিক" },
+    "note": { "en": "British Council, in class 8", "bn": "ব্রিটিশ কাউন্সিল, অষ্টম শ্রেণিতে" },
+    "date": "2019"
+  },
+  {
+    "id": "bsk-2017",
+    "group": "cultural",
+    "order": 8,
+    "title": { "en": "Bishwo Shahitto Kendro Obhinondon Award", "bn": "বিশ্ব সাহিত্য কেন্দ্র অভিনন্দন পুরস্কার" },
+    "note": { "en": "Rajuk Uttara Model College", "bn": "রাজউক উত্তরা মডেল কলেজ" },
+    "date": "2017"
+  },
+  {
+    "id": "poem-writing",
+    "group": "cultural",
+    "order": 9,
+    "title": { "en": "Poem writing, Independence Day and Victory Day", "bn": "কবিতা লেখা, স্বাধীনতা দিবস ও বিজয় দিবস" },
+    "detail": { "en": "2nd place", "bn": "দ্বিতীয় স্থান" }
+  },
+  {
+    "id": "presentation-skills",
+    "group": "cultural",
+    "order": 10,
+    "title": { "en": "Online presentation skills course", "bn": "অনলাইন প্রেজেন্টেশন স্কিল কোর্স" },
+    "detail": { "en": "Completed", "bn": "সম্পন্ন" },
+    "note": { "en": "Kobita Sanskriti Sangstha", "bn": "কবিতা সংস্কৃতি সংস্থা" }
+  },
+  {
     "id": "bdcho-2024",
+    "group": "olympiad",
     "order": 1,
     "title": { "en": "13th Bangladesh Chemistry Olympiad", "bn": "১৩তম বাংলাদেশ রসায়ন অলিম্পিয়াড" },
     "detail": { "en": "Reached the final round", "bn": "চূড়ান্ত পর্বে অংশগ্রহণ" },
@@ -8,6 +162,7 @@
   },
   {
     "id": "bdbo-2023-national",
+    "group": "olympiad",
     "order": 2,
     "title": { "en": "Bangladesh Biology Olympiad, national round", "bn": "বাংলাদেশ জীববিজ্ঞান অলিম্পিয়াড, জাতীয় পর্ব" },
     "detail": { "en": "2nd runner-up", "bn": "দ্বিতীয় রানার-আপ" },
@@ -15,6 +170,7 @@
   },
   {
     "id": "bdbo-2023-regional",
+    "group": "olympiad",
     "order": 3,
     "title": { "en": "Bangladesh Biology Olympiad, regional round", "bn": "বাংলাদেশ জীববিজ্ঞান অলিম্পিয়াড, আঞ্চলিক পর্ব" },
     "detail": { "en": "2nd runner-up", "bn": "দ্বিতীয় রানার-আপ" },
@@ -22,6 +178,7 @@
   },
   {
     "id": "bdmo-2023",
+    "group": "olympiad",
     "order": 4,
     "title": { "en": "Bangladesh Mathematical Olympiad", "bn": "বাংলাদেশ গণিত অলিম্পিয়াড" },
     "detail": { "en": "Reached the regional round", "bn": "আঞ্চলিক পর্বে অংশগ্রহণ" },
@@ -29,14 +186,108 @@
   },
   {
     "id": "bricm",
+    "group": "olympiad",
     "order": 5,
     "title": { "en": "BRICM Chemical Metrology Olympiad", "bn": "বিআরআইসিএম কেমিক্যাল মেট্রোলজি অলিম্পিয়াড" },
     "detail": { "en": "Took part in the first round", "bn": "প্রথম রাউন্ডে অংশগ্রহণ" }
   },
   {
-    "id": "ssmc-acting",
+    "id": "genesis-medi-olympiad",
+    "group": "olympiad",
     "order": 6,
-    "title": { "en": "Acting, Sir Salimullah Medical College", "bn": "অভিনয়, স্যার সলিমুল্লাহ মেডিকেল কলেজ" },
-    "detail": { "en": "1st place", "bn": "প্রথম স্থান" }
+    "title": { "en": "Genesis Medi Olympiad", "bn": "জেনেসিস মেডি অলিম্পিয়াড" },
+    "detail": { "en": "10th in the divisional round, 11th in the national round", "bn": "বিভাগীয় পর্বে ১০ম, জাতীয় পর্বে ১১তম" }
+  },
+  {
+    "id": "retina-star",
+    "group": "coaching",
+    "order": 1,
+    "title": { "en": "Retina Star", "bn": "রেটিনা স্টার" },
+    "detail": { "en": "1st in Uttara zone, 34th overall", "bn": "উত্তরা জোনে ১ম, সামগ্রিকভাবে ৩৪তম" },
+    "note": { "en": "Retina", "bn": "রেটিনা" },
+    "date": "2024"
+  },
+  {
+    "id": "retina-biology-olympiad",
+    "group": "coaching",
+    "order": 2,
+    "title": { "en": "Retina Biology Olympiad", "bn": "রেটিনা বায়োলজি অলিম্পিয়াড" },
+    "detail": { "en": "1st in Uttara zone, 18th in the country", "bn": "উত্তরা জোনে ১ম, সারা দেশে ১৮তম" },
+    "note": { "en": "Retina", "bn": "রেটিনা" },
+    "date": "2022"
+  },
+  {
+    "id": "biology-nano-olympiad",
+    "group": "coaching",
+    "order": 3,
+    "title": { "en": "Biology Nano Olympiad", "bn": "বায়োলজি ন্যানো অলিম্পিয়াড" },
+    "detail": { "en": "12th place", "bn": "১২তম স্থান" },
+    "note": { "en": "Retina", "bn": "রেটিনা" },
+    "date": "2023"
+  },
+  {
+    "id": "medico-biostar",
+    "group": "coaching",
+    "order": 4,
+    "title": { "en": "BioStar", "bn": "বায়োস্টার" },
+    "detail": { "en": "28th place", "bn": "২৮তম স্থান" },
+    "note": { "en": "Medico", "bn": "মেডিকো" },
+    "date": "2024"
+  },
+  {
+    "id": "medico-biomania",
+    "group": "coaching",
+    "order": 5,
+    "title": { "en": "Biomania", "bn": "বায়োম্যানিয়া" },
+    "detail": { "en": "83rd place", "bn": "৮৩তম স্থান" },
+    "note": { "en": "Medico", "bn": "মেডিকো" },
+    "date": "2024"
+  },
+  {
+    "id": "medico-champ",
+    "group": "coaching",
+    "order": 6,
+    "title": { "en": "Medico Champ", "bn": "মেডিকো চ্যাম্প" },
+    "detail": { "en": "89th place", "bn": "৮৯তম স্থান" },
+    "note": { "en": "Medico", "bn": "মেডিকো" },
+    "date": "2024"
+  },
+  {
+    "id": "ucc-merit-test",
+    "group": "coaching",
+    "order": 7,
+    "title": { "en": "Online merit test", "bn": "অনলাইন মেধা যাচাই পরীক্ষা" },
+    "detail": { "en": "12th place", "bn": "১২তম স্থান" },
+    "note": { "en": "UCC", "bn": "ইউসিসি" },
+    "date": "2024"
+  },
+  {
+    "id": "ucc-biology-star",
+    "group": "coaching",
+    "order": 8,
+    "title": { "en": "Biology Star program", "bn": "বায়োলজি স্টার প্রোগ্রাম" },
+    "detail": { "en": "35th place", "bn": "৩৫তম স্থান" },
+    "note": { "en": "Unique Coaching Center", "bn": "ইউনিক কোচিং সেন্টার" }
+  },
+  {
+    "id": "best-researcher",
+    "group": "research",
+    "order": 1,
+    "title": { "en": "Best undergraduate researcher award", "bn": "সেরা আন্ডারগ্র্যাজুয়েট গবেষক পুরস্কার" },
+    "note": { "en": "Conference of the South Asian Association of Physiologists", "bn": "সাউথ এশিয়ান অ্যাসোসিয়েশন অব ফিজিওলজিস্টস-এর সম্মেলন" },
+    "date": "2026"
+  },
+  {
+    "id": "e-poster",
+    "group": "research",
+    "order": 2,
+    "title": { "en": "Best e-poster presenter", "bn": "সেরা ই-পোস্টার উপস্থাপক" }
+  },
+  {
+    "id": "campus-ambassador",
+    "group": "research",
+    "order": 3,
+    "title": { "en": "Best campus ambassador", "bn": "সেরা ক্যাম্পাস অ্যাম্বাসেডর" },
+    "note": { "en": "South Asian Association of Physiologists, undergraduate wing", "bn": "সাউথ এশিয়ান অ্যাসোসিয়েশন অব ফিজিওলজিস্টস, আন্ডারগ্র্যাজুয়েট শাখা" }
   }
 ]

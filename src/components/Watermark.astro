@@ -51,6 +51,13 @@ const Drawing = drawings[id];
         opacity: 0.22;
       }
     }
+
+    // This list is long, so the drawing stays beside it while it scrolls.
+    .achievements {
+      position: sticky;
+      top: calc(var(--nav-height) + 2rem);
+      align-self: start;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

@@ -1,19 +1,22 @@
 ---
 interface Props {
-  entries: { title: string; detail: string; note?: string; when?: string }[];
+  id?: string;
+  entries: { title: string; detail?: string; note?: string; when?: string }[];
   /** Joins the entries with a line, for steps that follow each other. */
   timeline?: boolean;
+  /** One level below the heading above the list. */
+  heading?: 'h3' | 'h4';
 }
 
-const { entries, timeline = false } = Astro.props;
+const { id, entries, timeline = false, heading: Heading = 'h3' } = Astro.props;
 ---
 
-<ul role="list" class:list={{ timeline }}>
+<ul id={id} role="list" class:list={{ timeline }}>
   {
     entries.map(({ title, detail, note, when }) => (
       <li data-reveal>
-        <h3>{title}</h3>
-        <p>{detail}</p>
+        <Heading>{title}</Heading>
+        {detail && <p>{detail}</p>}
         {note && <p class="note">{note}</p>}
         {when && <span>{when}</span>}
       </li>
@@ -32,6 +35,13 @@ const { entries, timeline = false } = Astro.props;
     display: grid;
     gap: 0.1rem 1.5rem;
     padding-block: 1.1rem;
+  }
+
+  // Entries behind the "View more" button. They still print.
+  @media screen {
+    li[hidden] {
+      display: none;
+    }
   }
 
   ul:not(.timeline) li:not(:first-child) {
@@ -89,7 +99,8 @@ const { entries, timeline = false } = Astro.props;
     }
   }
 
-  h3 {
+  h3,
+  h4 {
     margin: 0;
     font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
     font-weight: 600;
@@ -116,7 +127,8 @@ const { entries, timeline = false } = Astro.props;
       grid-template-columns: 1fr auto;
     }
 
-    h3 {
+    h3,
+    h4 {
       grid-column: 1;
     }
 
