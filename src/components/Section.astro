@@ -1,6 +1,10 @@
 ---
+import type { ComponentProps } from 'astro/types';
+import SectionIcon from './SectionIcon.astro';
+import Watermark from './Watermark.astro';
+
 interface Props {
-  id: string;
+  id: ComponentProps<typeof SectionIcon>['id'];
   title: string;
 }
 
@@ -8,28 +12,71 @@ const { id, title } = Astro.props;
 ---
 
 <section id={id} class:list={{ deep: id === 'contact' }} aria-labelledby={`${id}-title`}>
+  <Watermark id={id} />
   <div class="wrap">
-    <h2 id={`${id}-title`}>{title}</h2>
+    <h2 id={`${id}-title`} data-reveal><span><SectionIcon id={id} /></span>{title}</h2>
     <div class="content"><slot /></div>
   </div>
 </section>
 
 <style lang="scss">
   section {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
     padding-block: clamp(3.5rem, 8vw, 6.5rem);
   }
 
-  .deep {
+  section:nth-of-type(odd) {
+    background: var(--tint);
+  }
+
+  section.deep {
+    --watermark: var(--deep-accent);
+
     background: var(--deep);
     color: var(--deep-ink);
   }
 
   h2 {
-    margin: 0 0 1rem;
+    display: flex;
+    align-items: center;
+    align-self: start;
+    gap: 0.9rem;
+    margin: 0 0 1.5rem;
     font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
     font-weight: 650;
     line-height: 1.05;
     letter-spacing: -0.02em;
+  }
+
+  h2 span {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--page);
+  }
+
+  // The contact section is dark in both themes, so it has its own accent.
+  .deep h2 span {
+    background: var(--deep-accent);
+    color: var(--deep);
+  }
+
+  // The icon draws itself once its heading is in view.
+  @media (prefers-reduced-motion: no-preference) {
+    h2 :global(svg *) {
+      stroke-dasharray: 80;
+      transition: stroke-dashoffset 1.2s 0.3s ease-in-out;
+    }
+
+    :global(.reveal) h2:not(:global(.seen)) :global(svg *) {
+      stroke-dashoffset: 80;
+    }
   }
 
   .content {

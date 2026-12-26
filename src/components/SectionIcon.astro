@@ -1,0 +1,19 @@
+---
+import { GraduationCap, Mail, Trophy, UserRound } from '@lucide/astro';
+import type { sections } from '../data/site';
+
+interface Props {
+  id: (typeof sections)[number]['id'];
+}
+
+const icons = {
+  about: UserRound,
+  education: GraduationCap,
+  achievements: Trophy,
+  contact: Mail
+};
+
+const Icon = icons[Astro.props.id];
+---
+
+<Icon size={32} stroke-width={1.75} aria-hidden="true" />

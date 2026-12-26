@@ -1,16 +1,28 @@
 ---
+import Contact from '../components/Contact.astro';
+import EntryList from '../components/EntryList.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
-import { sections } from '../data/site';
+import { achievements } from '../data/achievements';
+import { education } from '../data/education';
+import { sections, site } from '../data/site';
 import Base from '../layouts/Base.astro';
 ---
 
 <Base>
   <Hero />
   {
-    sections.map(({ id, title, placeholder }) => (
-      <Section id={id} title={title}>
-        <p>{placeholder}</p>
+    sections.map((section) => (
+      <Section id={section.id} title={section.title}>
+        {section.id === 'about' ? (
+          <p data-reveal>{site.about}</p>
+        ) : section.id === 'education' ? (
+          <EntryList entries={education} timeline />
+        ) : section.id === 'achievements' ? (
+          <EntryList entries={achievements} />
+        ) : (
+          <Contact />
+        )}
       </Section>
     ))
   }

@@ -1,0 +1,68 @@
+---
+import { Brain, Dna, HeartPulse, Stethoscope } from '@lucide/astro';
+import type { sections } from '../data/site';
+
+interface Props {
+  id: (typeof sections)[number]['id'];
+}
+
+const drawings = {
+  about: HeartPulse,
+  education: Brain,
+  achievements: Dna,
+  contact: Stethoscope
+};
+
+const Drawing = drawings[Astro.props.id];
+---
+
+<div><Drawing size={400} stroke-width={1} aria-hidden="true" /></div>
+
+<style lang="scss">
+  // Sits behind the section's text. The section needs position, overflow and isolation.
+  div {
+    position: absolute;
+    right: -4rem;
+    bottom: -3rem;
+    z-index: -1;
+    width: 16rem;
+    opacity: 0.09;
+    color: var(--watermark, var(--accent));
+    pointer-events: none;
+  }
+
+  div :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 56rem) {
+    div {
+      right: auto;
+      bottom: -5rem;
+      left: max(-3rem, calc(50vw - 46rem));
+      width: 25rem;
+    }
+  }
+
+  // Drifts slightly as the section passes. Browsers without scroll timelines keep it still.
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      div {
+        animation: drift linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateY(4rem) rotate(-8deg);
+    }
+
+    to {
+      transform: translateY(-4rem) rotate(8deg);
+    }
+  }
+</style>

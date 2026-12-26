@@ -1,0 +1,169 @@
+---
+import { Mail, Send } from '@lucide/astro';
+import { contact } from '../data/contact';
+import { site } from '../data/site';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const { email, whatsapp, formKey } = contact;
+
+const channels = [
+  { label: 'Email', value: email, href: `mailto:${email}`, Icon: Mail },
+  { label: 'WhatsApp', value: whatsapp, href: `https://wa.me/${whatsapp.replace(/\D/g, '')}`, Icon: WhatsAppIcon }
+];
+---
+
+<ul role="list">
+  {
+    channels.map(({ label, value, href, Icon }) => (
+      <li data-reveal>
+        <Icon size={24} aria-hidden="true" />
+        <div>
+          <h3>{label}</h3>
+          {value ? <a href={href}>{value}</a> : <span>Coming soon</span>}
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<form id="contact-form" data-reveal action="https://api.web3forms.com/submit" method="post">
+  <input type="hidden" name="access_key" value={formKey} />
+  <input type="hidden" name="subject" value={`New message from the ${site.name} portfolio`} />
+  <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <label>
+    Your name
+    <input type="text" name="name" autocomplete="name" maxlength="100" required />
+  </label>
+  <label>
+    Your email
+    <input type="email" name="email" autocomplete="email" maxlength="200" required />
+  </label>
+  <label class="wide">
+    Message
+    <textarea name="message" rows="5" maxlength="4000" required></textarea>
+  </label>
+  <div class="wide actions">
+    <button type="submit" disabled={!formKey}><Send size={18} aria-hidden="true" />Send message</button>
+    <p role="status">{!formKey && 'The form is not open yet.'}</p>
+  </div>
+</form>
+
+<script>
+  import '../scripts/contact';
+</script>
+
+<style lang="scss">
+  ul {
+    display: grid;
+    gap: 1.25rem 2rem;
+    margin: 0 0 2.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+
+    > :global(svg) {
+      flex: none;
+      width: 1.75rem;
+      height: 1.75rem;
+      color: var(--deep-accent);
+    }
+
+    > div {
+      min-width: 0;
+    }
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  a {
+    overflow-wrap: anywhere;
+  }
+
+  form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .trap {
+    display: none;
+  }
+
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--field-line);
+    border-radius: 0.4rem;
+    background: var(--field);
+    color: var(--deep-ink);
+    font: inherit;
+    font-weight: 400;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border-radius: 0.4rem;
+    background: var(--deep-accent);
+    color: var(--deep);
+    font-weight: 650;
+
+    &:hover:not(:disabled) {
+      background: var(--deep-ink);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .actions p {
+    flex: 1 1 12rem;
+    margin: 0;
+  }
+
+  @media (min-width: 40rem) {
+    ul,
+    form {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

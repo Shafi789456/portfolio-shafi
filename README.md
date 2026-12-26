@@ -2,7 +2,7 @@
 
 The personal portfolio of **Samsul Alam Shafi**, who is studying medicine at Sir Salimullah Medical College, Dhaka, Bangladesh.
 
-**Status:** in progress. The base of the site is built, with placeholder text in every section while the content is collected.
+**Status:** in progress. The base of the site is built, and About, Education and Achievements have content. The contact form is built, and needs the email, WhatsApp number and form key in `src/data/contact.ts`.
 
 ## Stack
 
@@ -11,11 +11,13 @@ The personal portfolio of **Samsul Alam Shafi**, who is studying medicine at Sir
 | Framework | [Astro](https://astro.build) with TypeScript, built to static HTML |
 | Content (planned) | Markdown and JSON files, checked by a schema at build time |
 | Styles | SCSS with CSS variables, in light and dark themes |
+| Icons | [Lucide](https://lucide.dev), and the WhatsApp logo from [Simple Icons](https://simpleicons.org) |
+| Contact form | [Web3Forms](https://web3forms.com) |
 | Hosting | [Vercel](https://vercel.com) |
 
 ## Sections
 
-About, Education, Experience, Research, Skills and Contact. The list is in `src/data/site.ts`, and both the navbar and the home page read it from there.
+About, Education, Achievements and Contact. The list is in `src/data/site.ts`, and both the navbar and the home page read it from there.
 
 ## Folders
 
@@ -23,10 +25,10 @@ About, Education, Experience, Research, Skills and Contact. The list is in `src/
 public/              files copied as they are, such as the favicon
 src/
   components/        navbar, footer, hero, section, theme button
-  data/site.ts       name, description and the list of sections
+  data/              name, description, list of sections, education, achievements, contact details
   layouts/Base.astro the shell of every page
   pages/             home page and 404 page
-  scripts/theme.ts   light and dark theme
+  scripts/           theme button, scroll animations and contact form
   styles/global.scss colours and base styles
 ```
 
@@ -36,6 +38,7 @@ src/
 |---|---|
 | `dev` | All work on the site happens here |
 | `live` | The published site. Merging `dev` into `live` deploys it |
+| `feature/…` | One branch for each big task, merged into `dev` when it is done |
 | `main` | The starting point of the repository. Not deployed |
 
 To publish, open a pull request from `dev` into `live` and merge it.

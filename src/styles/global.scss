@@ -1,16 +1,21 @@
-// A clinical palette: navy ink and teal accents on white.
-// The hero's grid follows ECG paper, with a heavier line every fifth square.
+// Surgical scrubs green on white, with steel for the stethoscope.
 :root {
   color-scheme: light;
   --page: #ffffff;
-  --ink: #0b2a45;
-  --hero: #eef7f8;
-  --hero-ink: #0b2a45;
-  --grid: rgb(10 122 128 / 9%);
-  --grid-strong: rgb(10 122 128 / 20%);
-  --accent: #0a7a80;
-  --deep: #0b2a45;
-  --deep-ink: #e8f4f6;
+  --tint: #edf6ef;
+  --ink: #12332a;
+  --accent: #0b7349;
+  --line: #cde2d5;
+  --hero: #0c5f43;
+  --hero-ink: #ffffff;
+  --hero-accent: #a9e8c4;
+  --steel: #cfdcd9;
+  --tube: #052c20;
+  --deep: #093f2e;
+  --deep-ink: #ecf8f1;
+  --deep-accent: #8fe0b2;
+  --field: #0e513c;
+  --field-line: #86bfa3;
 
   --nav-height: 4rem;
   --gutter: clamp(1.25rem, 5vw, 4rem);
@@ -18,15 +23,20 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --page: #0a2036;
-  --ink: #e4eff5;
-  --hero: #07192b;
-  --hero-ink: #e4eff5;
-  --grid: rgb(95 208 203 / 7%);
-  --grid-strong: rgb(95 208 203 / 15%);
-  --accent: #5fd0cb;
-  --deep: #051220;
-  --deep-ink: #e4eff5;
+  --page: #0c1d17;
+  --tint: #11271f;
+  --ink: #e5f3eb;
+  --accent: #7fdba9;
+  --line: #274639;
+  --hero: #0a3f2d;
+  --hero-ink: #f1faf5;
+  --hero-accent: #9be3bb;
+  --steel: #a9bbb6;
+  --tube: #04150f;
+  --deep: #07130f;
+  --deep-ink: #e5f3eb;
+  --field: #11271f;
+  --field-line: #648f7b;
 }
 
 *,
@@ -115,5 +125,19 @@ main {
 
   &:not(:focus) {
     transform: translateY(-200%);
+  }
+}
+
+// Scroll animations. scripts/scroll.ts adds .reveal to the page, then .seen to each part.
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+
+  .reveal [data-reveal]:not(.seen) {
+    opacity: 0;
+    transform: translateY(1.75rem);
   }
 }
