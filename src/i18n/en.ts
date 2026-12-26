@@ -16,13 +16,15 @@ export const en = {
   },
 
   achievementGroups: {
-    academic: 'Academic',
-    cultural: 'Cultural',
-    olympiad: 'Olympiad',
-    coaching: 'Coaching centers',
-    research: 'Research',
-    miscellaneous: 'Miscellaneous'
+    academic: { title: 'Academic', about: 'Results and awards from school and college.' },
+    cultural: { title: 'Cultural', about: 'Acting, photography, reading, recitation, writing and speaking.' },
+    olympiad: { title: 'Olympiad', about: 'National and regional contests in science, maths and medicine.' },
+    coaching: { title: 'Coaching centers', about: 'Contests and tests held by coaching centers.' },
+    research: { title: 'Research', about: 'Awards from undergraduate research.' },
+    miscellaneous: { title: 'Miscellaneous', about: 'Other achievements.' }
   },
+  viewMore: 'View {count} more',
+  viewFewer: 'View fewer',
 
   skip: 'Skip to content',
   mainMenu: 'Main',

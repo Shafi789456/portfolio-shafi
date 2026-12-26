@@ -1,5 +1,6 @@
 ---
 interface Props {
+  id?: string;
   entries: { title: string; detail?: string; note?: string; when?: string }[];
   /** Joins the entries with a line, for steps that follow each other. */
   timeline?: boolean;
@@ -7,10 +8,10 @@ interface Props {
   heading?: 'h3' | 'h4';
 }
 
-const { entries, timeline = false, heading: Heading = 'h3' } = Astro.props;
+const { id, entries, timeline = false, heading: Heading = 'h3' } = Astro.props;
 ---
 
-<ul role="list" class:list={{ timeline }}>
+<ul id={id} role="list" class:list={{ timeline }}>
   {
     entries.map(({ title, detail, note, when }) => (
       <li data-reveal>
@@ -34,6 +35,13 @@ const { entries, timeline = false, heading: Heading = 'h3' } = Astro.props;
     display: grid;
     gap: 0.1rem 1.5rem;
     padding-block: 1.1rem;
+  }
+
+  // Entries behind the "View more" button. They still print.
+  @media screen {
+    li[hidden] {
+      display: none;
+    }
   }
 
   ul:not(.timeline) li:not(:first-child) {
