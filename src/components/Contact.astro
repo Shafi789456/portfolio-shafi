@@ -1,23 +1,23 @@
 ---
-import { Mail, Send } from '@lucide/astro';
+import { Mail, Phone, Send } from '@lucide/astro';
 import { contact } from '../data/contact';
-import { site } from '../data/site';
+import { useLang } from '../i18n';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 
-const { email, whatsapp, formKey } = contact;
+const { email, phone, formKey } = contact;
+const digits = phone.replace(/\D/g, '');
+const text = useLang(Astro.currentLocale).t.contact;
 
 const channels = [
-  { label: 'Email', value: email, href: `mailto:${email}`, Icon: Mail },
-  { label: 'WhatsApp', value: whatsapp, href: `https://wa.me/${whatsapp.replace(/\D/g, '')}`, Icon: WhatsAppIcon }
+  { label: text.email, value: email, href: `mailto:${email}`, Icon: Mail },
+  { label: text.phone, value: phone, href: `tel:+${digits}`, Icon: Phone },
+  { label: text.whatsapp, value: phone, href: `https://wa.me/${digits}`, Icon: WhatsAppIcon }
 ];
 ---
 
 <div class="intro" data-reveal>
-  <p>
-    Would you like to ask Shafi about his studies or his olympiads, or invite him to an event or project? Write to him
-    here, and leave your email so he can reply.
-  </p>
-  <p>Shafi is still a student, so please see a doctor for medical advice.</p>
+  <p>{text.intro}</p>
+  <p>{text.note}</p>
 </div>
 
 <ul role="list">
@@ -27,33 +27,33 @@ const channels = [
         <Icon size={24} aria-hidden="true" />
         <div>
           <h3>{label}</h3>
-          {value ? <a href={href}>{value}</a> : <span>Coming soon</span>}
+          <a href={href}>{value}</a>
         </div>
       </li>
     ))
   }
 </ul>
 
-<form id="contact-form" data-reveal action="https://api.web3forms.com/submit" method="post">
+<form id="contact-form" data-reveal action="https://api.web3forms.com/submit" method="post" data-sending={text.sending} data-sent={text.sent} data-failed={text.failed}>
   <input type="hidden" name="access_key" value={formKey} />
-  <input type="hidden" name="subject" value={`New message from the ${site.name} portfolio`} />
+  <input type="hidden" name="subject" value="New message from the portfolio" />
   <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
   <label>
-    Your name
+    {text.yourName}
     <input type="text" name="name" autocomplete="name" maxlength="100" required />
   </label>
   <label>
-    Your email
+    {text.yourEmail}
     <input type="email" name="email" autocomplete="email" maxlength="200" required />
   </label>
   <label class="wide">
-    Message
+    {text.message}
     <textarea name="message" rows="5" maxlength="4000" required></textarea>
   </label>
   <div class="wide actions">
-    <button type="submit" disabled={!formKey}><Send size={18} aria-hidden="true" />Send message</button>
-    <p role="status">{!formKey && 'The form is not open yet.'}</p>
+    <button type="submit" disabled={!formKey}><Send size={18} aria-hidden="true" />{text.send}</button>
+    <p role="status">{!formKey && text.closed}</p>
   </div>
 </form>
 
@@ -77,6 +77,7 @@ const channels = [
 
   ul {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
     gap: 1.25rem 2rem;
     margin: 0 0 2.5rem;
     padding: 0;
@@ -178,7 +179,6 @@ const channels = [
   }
 
   @media (min-width: 40rem) {
-    ul,
     form {
       grid-template-columns: 1fr 1fr;
     }

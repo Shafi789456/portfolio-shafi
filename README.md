@@ -2,14 +2,15 @@
 
 The personal portfolio of **Samsul Alam Shafi**, who is studying medicine at Sir Salimullah Medical College, Dhaka, Bangladesh.
 
-**Status:** in progress. The base of the site is built, and About, Education and Achievements have content. The contact form works, and the email and WhatsApp number still need adding in `src/data/contact.ts`.
+**Status:** in progress. The base of the site is built, and the site is in English and Bangla. The contact form works, and his email and phone number are in `src/data/contact.ts`.
 
 ## Stack
 
 | Part | Choice |
 |---|---|
 | Framework | [Astro](https://astro.build) with TypeScript, built to static HTML |
-| Content (planned) | Markdown and JSON files, checked by a schema at build time |
+| Content | JSON files in English and Bangla, checked by a schema at build time |
+| Languages | English at `/`, Bangla at `/bn/` |
 | Styles | SCSS with CSS variables, in dark (default) and light themes |
 | Icons | [Lucide](https://lucide.dev), and the WhatsApp logo from [Simple Icons](https://simpleicons.org) |
 | Contact form | [Web3Forms](https://web3forms.com) |
@@ -24,10 +25,13 @@ About, Education, Achievements and Contact. The list is in `src/data/site.ts`, a
 ```
 public/              files copied as they are, such as the favicon
 src/
-  components/        navbar, footer, hero, section, theme button
-  data/              name, description, list of sections, education, achievements, contact details
+  components/        navbar, footer, hero, section, theme button, language button
+  content/           education and achievements, in both languages
+  content.config.ts  the rules those files must follow
+  data/              list of sections and contact details
+  i18n/              every other text: en.ts and bn.ts
   layouts/Base.astro the shell of every page
-  pages/             home page and 404 page
+  pages/             home page (both languages), 404 page and robots.txt
   scripts/           theme button, scroll animations and contact form
   styles/global.scss colours and base styles
 ```

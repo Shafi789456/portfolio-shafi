@@ -2,24 +2,27 @@
 import { Image } from 'astro:assets';
 import { GraduationCap, Mail, MapPin } from '@lucide/astro';
 import photo from '../assets/shafi.jpg';
+import { useLang } from '../i18n';
 import Stethoscope from './Stethoscope.astro';
+
+const { t } = useLang(Astro.currentLocale);
 ---
 
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1>Samsul Alam Shafi</h1>
+      <h1>{t.name}</h1>
       <ul role="list">
-        <li><GraduationCap size={26} aria-hidden="true" />3rd-year medical student at Sir Salimullah Medical College</li>
-        <li><MapPin size={26} aria-hidden="true" />Uttara, Dhaka</li>
+        <li><GraduationCap size={26} aria-hidden="true" />{t.role}</li>
+        <li><MapPin size={26} aria-hidden="true" />{t.location}</li>
       </ul>
-      <a href="#contact"><Mail size={20} aria-hidden="true" />Contact with Shafi</a>
+      <a href="#contact"><Mail size={20} aria-hidden="true" />{t.contact.heading}</a>
     </div>
     <div class="art" data-replay>
       <Image
         class="photo"
         src={photo}
-        alt="Samsul Alam Shafi, wearing glasses and a navy blue suit"
+        alt={t.photoAlt}
         widths={[240, 400, 640]}
         sizes="(min-width: 48rem) 19rem, 14rem"
         loading="eager"
@@ -50,6 +53,13 @@ import Stethoscope from './Stethoscope.astro';
     font-weight: 700;
     line-height: 0.92;
     letter-spacing: -0.035em;
+  }
+
+  // Bangla letters have parts above and below the line, so they need more room.
+  h1:lang(bn) {
+    font-size: clamp(3rem, 15vw, 6.5rem);
+    line-height: 1.2;
+    letter-spacing: 0;
   }
 
   ul {
@@ -117,6 +127,10 @@ import Stethoscope from './Stethoscope.astro';
 
     h1 {
       font-size: clamp(4.5rem, 10.5vw, 9rem);
+    }
+
+    h1:lang(bn) {
+      font-size: clamp(4rem, 8.5vw, 7.5rem);
     }
 
     .art {

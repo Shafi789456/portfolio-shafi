@@ -1,12 +1,15 @@
 ---
 import { ArrowUp } from '@lucide/astro';
-import { site } from '../data/site';
+import { useLang } from '../i18n';
+
+const { lang, t } = useLang(Astro.currentLocale);
+const year = new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', { year: 'numeric' }).format(new Date());
 ---
 
 <footer>
   <div class="wrap">
-    <p>© {new Date().getFullYear()} {site.name}</p>
-    <a href="#main"><ArrowUp size={18} aria-hidden="true" />Back to top</a>
+    <p>© {year} {t.name}</p>
+    <a href="#main"><ArrowUp size={18} aria-hidden="true" />{t.backToTop}</a>
   </div>
 </footer>
 

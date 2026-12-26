@@ -61,6 +61,13 @@ html {
   }
 }
 
+// Pages fade into each other, such as when the language changes.
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 body {
   display: flex;
   flex-direction: column;
@@ -68,7 +75,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-family: 'Anek Latin Variable', system-ui, sans-serif;
+  font-family: 'Anek Latin Variable', 'Anek Bangla Variable', system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.55;
 }

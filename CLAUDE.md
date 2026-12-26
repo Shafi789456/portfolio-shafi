@@ -21,9 +21,10 @@ Run `check` and `build` before every commit. Keep TypeScript on version 6 until 
 - Never invent facts about Shafi. Use only what the user provides, and leave a placeholder for the rest.
 - Don't call him "Dr." or a doctor until the user confirms he has qualified. He is a 3rd-year MBBS student (December 2026).
 - Never publish anything that could identify a patient, including in photos.
-- `src/data/site.ts` holds the name, the description, the About text and the one list of sections. The navbar and home page both read it.
-- `src/data/education.ts` and `src/data/achievements.ts` hold those lists. His MBBS year is in `education.ts`, `site.ts` and `Hero.astro`, so change all three each year. The user's source notes are in `docs/`, which is private and must not be committed.
-- `src/data/contact.ts` holds the email, WhatsApp number and Web3Forms key. Use only details the user gives for Shafi, never the user's own.
+- The site is in English (`/`) and Bangla (`/bn/`). Every text needs both. Page texts are in `src/i18n/en.ts` and `bn.ts`; a text missing from `bn.ts` fails the type check.
+- `src/data/site.ts` holds the one list of sections. A new section also needs its title in `src/i18n` and a place in `src/pages/[...lang]/index.astro`.
+- `src/content/education.json` and `achievements.json` hold those lists, checked by `src/content.config.ts`. His MBBS year is in `education.json`, `en.ts` and `bn.ts`, so change all three each year. The user's source notes are in `docs/`, which is private and must not be committed.
+- `src/data/contact.ts` holds the email, phone number (calls and WhatsApp) and Web3Forms key. Use only details the user gives for Shafi, never the user's own.
 
 ## Design
 
@@ -32,7 +33,7 @@ Run `check` and `build` before every commit. Keep TypeScript on version 6 until 
 - Colours are CSS variables in `src/styles/global.scss`. Set both the light and dark values, and don't write colours in components.
 - `scripts/scroll.ts` runs the scroll animations. Add `data-reveal` to anything that should appear as it scrolls into view; it resets when scrolled back up. Everything must still show without scripts and with reduced motion.
 - Icons come from `@lucide/astro`, except the WhatsApp logo in `WhatsAppIcon.astro`. Icons beside text get `aria-hidden="true"`; a button with only an icon needs an `aria-label`.
-- The font is Anek Latin.
+- The fonts are Anek Latin and Anek Bangla. The Bangla file has no widths, to stay small.
 - Check changes at 360 px, 768 px and 1280 px, in both themes, by keyboard, and with reduced motion.
 
 ## Files to know
