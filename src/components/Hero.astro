@@ -20,8 +20,8 @@ import Stethoscope from './Stethoscope.astro';
         class="photo"
         src={photo}
         alt="Samsul Alam Shafi, wearing glasses and a navy blue suit"
-        widths={[320, 480, 760]}
-        sizes="(min-width: 48rem) 23rem, 16rem"
+        widths={[240, 400, 640]}
+        sizes="(min-width: 48rem) 19rem, 14rem"
         loading="eager"
         fetchpriority="high"
       />
@@ -91,18 +91,21 @@ import Stethoscope from './Stethoscope.astro';
     }
   }
 
+  // The same shape as the stethoscope's viewBox, so the photo can be placed in it by percentage.
   .art {
     position: relative;
-    width: min(16rem, 78%);
-    // Room for the ear pieces above the photo.
-    margin: 5rem auto 0;
+    aspect-ratio: 460 / 620;
+    width: min(19rem, 92%);
+    margin-inline: auto;
   }
 
   .art :global(.photo) {
-    display: block;
-    width: 100%;
+    position: absolute;
+    top: 40.32%;
+    left: 8.7%;
+    width: 73.91%;
     height: auto;
-    border-radius: 7%/5.6%;
+    border-radius: 50%;
   }
 
   @media (min-width: 48rem) {
@@ -118,8 +121,8 @@ import Stethoscope from './Stethoscope.astro';
 
     .art {
       justify-self: center;
-      width: min(86%, 23rem);
-      margin: 6rem 0 0;
+      width: min(100%, 25.5rem);
+      margin: 0;
     }
   }
 </style>
