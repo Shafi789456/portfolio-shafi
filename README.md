@@ -1,62 +1,31 @@
 # Samsul Alam Shafi: portfolio
 
-The personal portfolio of **Samsul Alam Shafi**, who is studying medicine at Sir Salimullah Medical College, Dhaka, Bangladesh.
+The personal portfolio of **Samsul Alam Shafi** (সামছুল আলম শাফি), a third-year MBBS student at Sir Salimullah Medical College, Dhaka, Bangladesh.
 
-**Status:** in progress. The base of the site is built, and the site is in English and Bangla. The contact form works, and his email and phone number are in `src/data/contact.ts`.
+![The name Samsul Alam Shafi beside a stethoscope, on a navy background](public/og-cover.png)
 
-## Stack
+**Status:** the site is built, and finished work is on the `dev` branch. It goes public when `dev` is merged into `live`.
 
-| Part | Choice |
+## What it has
+
+- **Two languages:** English at `/` and Bangla at `/bn/`. The language button keeps your place on the page.
+- **Two themes:** dark by default, and light. The choice is remembered.
+- **Sections:** About, Education, Achievements and Contact.
+- **Contact:** a form, phone and WhatsApp links, and an email address that copies itself when clicked.
+- **Medical look:** a stethoscope around his photo, a pattern of medical icons, and an animation in each section.
+- **For everyone:** works on phones, with a keyboard, with reduced motion and without scripts.
+
+## Guides
+
+| Guide | Read it to |
 |---|---|
-| Framework | [Astro](https://astro.build) with TypeScript, built to static HTML |
-| Content | JSON files in English and Bangla, checked by a schema at build time |
-| Languages | English at `/`, Bangla at `/bn/` |
-| Styles | SCSS with CSS variables, in dark (default) and light themes |
-| Icons | [Lucide](https://lucide.dev), and the WhatsApp logo from [Simple Icons](https://simpleicons.org) |
-| Contact form | [Web3Forms](https://web3forms.com) |
-| Hosting | [Vercel](https://vercel.com) |
-
-## Sections
-
-About, Education, Achievements and Contact. The list is in `src/data/site.ts`, and both the navbar and the home page read it from there.
-
-## Folders
-
-```
-public/              files copied as they are, such as the favicon
-src/
-  components/        navbar, footer, hero, section, theme button, language button
-  content/           education and achievements, in both languages
-  content.config.ts  the rules those files must follow
-  data/              list of sections and contact details
-  i18n/              every other text: en.ts and bn.ts
-  layouts/Base.astro the shell of every page
-  pages/             home page (both languages), 404 page and robots.txt
-  scripts/           theme button, scroll animations and contact form
-  styles/global.scss colours and base styles
-```
-
-## Branches
-
-| Branch | Purpose |
-|---|---|
-| `dev` | All work on the site happens here |
-| `live` | The published site. Merging `dev` into `live` deploys it |
-| `feature/…` | One branch for each big task, merged into `dev` when it is done |
-| `main` | The starting point of the repository. Not deployed |
-
-To publish, open a pull request from `dev` into `live` and merge it.
-
-### Vercel setup (once)
-
-Vercel deploys `main` to production by default, so this needs changing after the repository is imported:
-
-1. Open the project in Vercel and go to its settings for the **Production** environment.
-2. Set the production branch to `live`.
-
-Pushes to other branches then create preview deployments, not changes to the published site.
+| [Editing](guide/editing.md) | Change texts, education, achievements, contact details or the photo |
+| [Design](guide/design.md) | Change colours, fonts or animations, or add a section |
+| [Publishing](guide/publishing.md) | Set up Vercel, put changes online, or undo them |
 
 ## Getting started
+
+You need [Node.js](https://nodejs.org) 22.23.4 or newer.
 
 ```bash
 git clone https://github.com/Shafi789456/portfolio-shafi.git
@@ -66,7 +35,7 @@ npm install
 npm run dev
 ```
 
-Needs Node.js 22.23.4 or newer. The site opens at http://localhost:4321.
+The site opens at http://localhost:4321.
 
 | Command | What it does |
 |---|---|
@@ -74,3 +43,42 @@ Needs Node.js 22.23.4 or newer. The site opens at http://localhost:4321.
 | `npm run check` | Checks the types |
 | `npm run build` | Builds the site into `dist/` |
 | `npm run preview` | Serves the built site locally |
+
+## Built with
+
+| Part | Choice |
+|---|---|
+| Framework | [Astro](https://astro.build) with TypeScript, built to static HTML |
+| Styles | SCSS with CSS variables |
+| Fonts | Noto Serif and Noto Serif Bengali, from [Fontsource](https://fontsource.org) |
+| Icons | [Lucide](https://lucide.dev), and the WhatsApp logo from [Simple Icons](https://simpleicons.org) |
+| Contact form | [Web3Forms](https://web3forms.com) |
+| Hosting and visitor counts | [Vercel](https://vercel.com) |
+
+## Folders
+
+```
+guide/               the guides above
+public/              files copied as they are: favicon, preview image, background patterns
+src/
+  assets/            his photo
+  components/        the parts of the page, such as the navbar and each drawing
+  content/           education and achievements, in both languages
+  content.config.ts  the rules those files must follow
+  data/              list of sections, contact details, outlines of his name
+  i18n/              every other text: en.ts and bn.ts
+  layouts/Base.astro the shell of every page
+  pages/             home page (both languages), 404 page and robots.txt
+  scripts/           theme button, scroll animations, contact form
+  styles/global.scss colours and base styles
+tools/               traces the letters of his name for the writing animation
+```
+
+## Branches
+
+| Branch | Purpose |
+|---|---|
+| `dev` | Finished work, ready to publish |
+| `live` | The published site. Merging `dev` into it puts the changes online |
+| `feature/…` | One branch for each big task, merged into `dev` when it is done |
+| `main` | The starting point of the repository. Not deployed |

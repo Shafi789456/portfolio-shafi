@@ -2,6 +2,8 @@
 
 A static Astro and TypeScript site for Samsul Alam Shafi, who is studying medicine at Sir Salimullah Medical College, Dhaka.
 
+The README and `guide/` (editing, design, publishing) explain the site to people. Update them when what they describe changes.
+
 ## Commands
 
 - `npm run dev`: local site at http://localhost:4321
