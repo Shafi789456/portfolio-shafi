@@ -28,6 +28,7 @@ Run `check` and `build` before every commit. Keep TypeScript on version 6 until 
 ## Design
 
 - It must look like a doctor's site: surgical-scrubs green and white, with the stethoscope in the hero and a faint medical watermark behind each section. No pink or pinkish colours.
+- Dark is the default theme. The button switches to light, and the choice is saved.
 - Colours are CSS variables in `src/styles/global.scss`. Set both the light and dark values, and don't write colours in components.
 - `scripts/scroll.ts` runs the scroll animations. Add `data-reveal` to anything that should appear as it scrolls into view. Everything must still show without scripts and with reduced motion.
 - Icons come from `@lucide/astro`, except the WhatsApp logo in `WhatsAppIcon.astro`. Icons beside text get `aria-hidden="true"`; a button with only an icon needs an `aria-label`.
