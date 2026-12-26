@@ -35,7 +35,16 @@ const { entries, timeline = false } = Astro.props;
   }
 
   ul:not(.timeline) li:not(:first-child) {
-    border-top: 1px solid var(--line);
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: var(--line);
+      transform-origin: left;
+    }
   }
 
   li:first-child {
@@ -125,8 +134,59 @@ const { entries, timeline = false } = Astro.props;
       transition: transform 0.7s 0.35s ease-in-out;
     }
 
-    :global(.reveal) .timeline li:not(:global(.seen))::after {
-      transform: scaleY(0);
+    :global(.reveal) .timeline li:not(:global(.seen)) {
+      transform: translateX(-2rem);
+
+      &::after {
+        transform: scaleY(0);
+      }
+    }
+
+    // Each point pops in, then a signal runs down the line, as along a nerve.
+    .timeline li:global(.seen)::before {
+      animation: pop 0.6s 0.2s ease-out backwards;
+    }
+
+    .timeline li:global(.seen)::after {
+      background: linear-gradient(transparent, var(--ink), transparent) 0 -3rem / 100% 3rem no-repeat var(--accent);
+      animation: signal 1.4s 1.1s ease-in 3;
+    }
+
+    // The other list comes into focus, as under a microscope, and its lines draw across.
+    ul:not(.timeline) li {
+      transition:
+        opacity 0.7s ease-out,
+        transform 0.7s ease-out,
+        filter 0.7s ease-out;
+
+      &::before {
+        transition: transform 0.9s 0.2s ease-out;
+      }
+    }
+
+    :global(.reveal) ul:not(.timeline) li:not(:global(.seen)) {
+      filter: blur(8px);
+      transform: scale(0.96);
+
+      &::before {
+        transform: scaleX(0);
+      }
+    }
+  }
+
+  @keyframes pop {
+    from {
+      transform: scale(0);
+    }
+
+    60% {
+      transform: scale(1.4);
+    }
+  }
+
+  @keyframes signal {
+    to {
+      background-position: 0 calc(100% + 3rem);
     }
   }
 </style>

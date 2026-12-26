@@ -7,6 +7,7 @@ const pages = [useLang('en'), useLang('bn')];
 ---
 
 <Base title={pages[0].t.notFound.title}>
+  <div class="pattern">
   <div class="wrap missing">
     {
       pages.map(({ lang, t }, index) => {
@@ -22,9 +23,14 @@ const pages = [useLang('en'), useLang('bn')];
       })
     }
   </div>
+  </div>
 </Base>
 
 <style>
+  .pattern {
+    min-height: 100%;
+  }
+
   .missing {
     display: grid;
     gap: 2.5rem;
