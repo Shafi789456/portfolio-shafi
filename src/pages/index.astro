@@ -15,9 +15,9 @@ import Base from '../layouts/Base.astro';
     sections.map((section) => (
       <Section id={section.id} title={section.title}>
         {section.id === 'about' ? (
-          <p>{site.about}</p>
+          <p data-reveal>{site.about}</p>
         ) : section.id === 'education' ? (
-          <EntryList entries={education} />
+          <EntryList entries={education} timeline />
         ) : section.id === 'achievements' ? (
           <EntryList entries={achievements} />
         ) : (

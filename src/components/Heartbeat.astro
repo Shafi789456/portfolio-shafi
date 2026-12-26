@@ -1,0 +1,23 @@
+---
+// A heartbeat trace along the bottom of the navbar. It fills as the page is scrolled.
+const beat = 'h70 q5 -5 10 0 h6 l3 2 l5 -13 l5 14 l3 -3 h10 q7 -7 14 0 h34 ';
+---
+
+<svg viewBox="0 0 4800 18" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+  <path d={`M0 14 ${beat.repeat(30)}`}></path>
+</svg>
+
+<style>
+  svg {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 18px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    clip-path: inset(0 calc(100% - var(--scrolled, 0) * 100%) 0 0);
+    pointer-events: none;
+  }
+</style>
