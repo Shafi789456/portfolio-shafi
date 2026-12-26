@@ -1,11 +1,12 @@
 ---
+import { ArrowUp } from '@lucide/astro';
 import { site } from '../data/site';
 ---
 
 <footer>
   <div class="wrap">
     <p>© {new Date().getFullYear()} {site.name}</p>
-    <a href="#main">Back to top</a>
+    <a href="#main"><ArrowUp size={18} aria-hidden="true" />Back to top</a>
   </div>
 </footer>
 
@@ -25,5 +26,11 @@ import { site } from '../data/site';
 
   p {
     margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
   }
 </style>

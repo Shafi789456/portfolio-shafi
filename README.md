@@ -11,6 +11,7 @@ The personal portfolio of **Samsul Alam Shafi**, who is studying medicine at Sir
 | Framework | [Astro](https://astro.build) with TypeScript, built to static HTML |
 | Content (planned) | Markdown and JSON files, checked by a schema at build time |
 | Styles | SCSS with CSS variables, in light and dark themes |
+| Icons | [Lucide](https://lucide.dev) |
 | Hosting | [Vercel](https://vercel.com) |
 
 ## Sections

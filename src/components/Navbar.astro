@@ -1,4 +1,5 @@
 ---
+import { Menu } from '@lucide/astro';
 import { sections, site } from '../data/site';
 import ThemeToggle from './ThemeToggle.astro';
 ---
@@ -12,7 +13,9 @@ import ThemeToggle from './ThemeToggle.astro';
       </ul>
     </nav>
     <ThemeToggle />
-    <button class="menu-button" type="button" popovertarget="menu">Menu</button>
+    <button class="menu-button" type="button" popovertarget="menu">
+      <Menu size={20} aria-hidden="true" />Menu
+    </button>
   </div>
 </header>
 
@@ -64,6 +67,13 @@ import ThemeToggle from './ThemeToggle.astro';
   }
 
   @media (max-width: 55.99rem) {
+    .menu-button {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-right: -0.6rem;
+    }
+
     nav {
       position: fixed;
       inset: var(--nav-height) 0 auto;

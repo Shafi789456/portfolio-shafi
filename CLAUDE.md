@@ -1,0 +1,38 @@
+# Portfolio of Samsul Alam Shafi
+
+A static Astro and TypeScript site for Samsul Alam Shafi, who is studying medicine at Sir Salimullah Medical College, Dhaka.
+
+## Commands
+
+- `npm run dev`: local site at http://localhost:4321
+- `npm run check`: type check
+- `npm run build`: build into `dist/`
+
+Run `check` and `build` before every commit. Keep TypeScript on version 6 until `@astrojs/check` supports 7.
+
+## Branches
+
+- `dev`: all work happens here.
+- `live`: the published site. Merging `dev` into it deploys to Vercel, so merge only when the user asks, and never while placeholder text remains.
+- `main`: the starting README. Not deployed.
+
+## Content
+
+- Never invent facts about Shafi. Use only what the user provides, and leave a placeholder for the rest.
+- Don't call him "Dr." or a doctor until the user confirms he has qualified.
+- Never publish anything that could identify a patient, including in photos.
+- `src/data/site.ts` holds the name, the description and the one list of sections. The navbar and home page both read it.
+
+## Design
+
+- It must look like a doctor's site: navy, teal and white, with the ECG paper hero. No pink or pinkish colours.
+- Colours are CSS variables in `src/styles/global.scss`. Set both the light and dark values, and don't write colours in components.
+- Icons come from `@lucide/astro`. Icons beside text get `aria-hidden="true"`; a button with only an icon needs an `aria-label`.
+- The font is Anek Latin.
+- Check changes at 360 px, 768 px and 1280 px, in both themes, by keyboard, and with reduced motion.
+
+## Files to know
+
+- `src/layouts/Base.astro`: the shell of every page, with the meta tags, theme script and Vercel Analytics.
+- `src/components/SectionIcon.astro`: the icon of each section. A new section needs one here.
+- `public/og-cover.png`: the 1200 × 630 preview image for shared links. It shows his name and college, so redo it if those change.

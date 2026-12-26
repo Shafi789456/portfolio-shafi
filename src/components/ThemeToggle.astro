@@ -1,10 +1,20 @@
+---
+import { Moon, Sun } from '@lucide/astro';
+---
+
 <button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
-  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
-    <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"></path>
-  </svg>
+  <Moon class="moon" size={20} aria-hidden="true" />
+  <Sun class="sun" size={20} aria-hidden="true" />
 </button>
 
 <script>
   import '../scripts/theme';
 </script>
+
+<style>
+  /* The icon shows the theme the button switches to. */
+  :global([data-theme='light']) button :global(.sun),
+  :global([data-theme='dark']) button :global(.moon) {
+    display: none;
+  }
+</style>
