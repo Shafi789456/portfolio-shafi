@@ -21,6 +21,7 @@ export const bn: Texts = {
     cultural: 'সাংস্কৃতিক',
     olympiad: 'অলিম্পিয়াড',
     coaching: 'কোচিং সেন্টার',
+    research: 'গবেষণা',
     miscellaneous: 'অন্যান্য'
   },
 

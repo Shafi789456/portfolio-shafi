@@ -20,6 +20,7 @@ export const en = {
     cultural: 'Cultural',
     olympiad: 'Olympiad',
     coaching: 'Coaching centers',
+    research: 'Research',
     miscellaneous: 'Miscellaneous'
   },
 
