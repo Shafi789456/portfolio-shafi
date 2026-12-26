@@ -10,6 +10,8 @@ Every text exists twice, in English (`en`) and Bangla (`bn`). Change both.
 | Email, phone, WhatsApp, form key | `src/data/contact.ts` |
 | Photo | `src/assets/shafi.jpg` |
 
+The part behind "View more about Shafi" is `moreAbout`, a list of titles and texts. It repeats some results from Education and Achievements, so change both if one of those changes.
+
 After a change, run both checks. They stop with an error if a translation is missing or a date is wrong.
 
 ```bash
