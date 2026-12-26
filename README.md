@@ -2,27 +2,33 @@
 
 The personal portfolio of **Samsul Alam Shafi**, who is studying medicine at Sir Salimullah Medical College, Dhaka, Bangladesh.
 
-**Status:** planning. The site is not built yet, and its content is still being collected.
+**Status:** in progress. The base of the site is built, with placeholder text in every section while the content is collected.
 
-## Planned stack
+## Stack
 
 | Part | Choice |
 |---|---|
 | Framework | [Astro](https://astro.build) with TypeScript, built to static HTML |
-| Content | Markdown and JSON files, checked by a schema at build time |
+| Content (planned) | Markdown and JSON files, checked by a schema at build time |
 | Styles | SCSS with CSS variables, in light and dark themes |
 | Hosting | [Vercel](https://vercel.com) |
 
-## Planned sections
+## Sections
 
-The list may change as the content comes in.
+About, Education, Experience, Research, Skills and Contact. The list is in `src/data/site.ts`, and both the navbar and the home page read it from there.
 
-- Introduction and about
-- Education
-- Clinical training and experience
-- Research and publications
-- Skills, certificates and activities
-- Contact
+## Folders
+
+```
+public/              files copied as they are, such as the favicon
+src/
+  components/        navbar, footer, hero, section, theme button
+  data/site.ts       name, description and the list of sections
+  layouts/Base.astro the shell of every page
+  pages/             home page and 404 page
+  scripts/theme.ts   light and dark theme
+  styles/global.scss colours and base styles
+```
 
 ## Branches
 
@@ -49,6 +55,15 @@ Pushes to other branches then create preview deployments, not changes to the pub
 git clone https://github.com/Shafi789456/portfolio-shafi.git
 cd portfolio-shafi
 git switch dev
+npm install
+npm run dev
 ```
 
-Install and run commands will be added here once the Astro project is set up.
+Needs Node.js 22.23.4 or newer. The site opens at http://localhost:4321.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the site locally and reloads on changes |
+| `npm run check` | Checks the types |
+| `npm run build` | Builds the site into `dist/` |
+| `npm run preview` | Serves the built site locally |

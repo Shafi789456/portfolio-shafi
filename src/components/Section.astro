@@ -1,0 +1,51 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section id={id} class:list={{ deep: id === 'contact' }} aria-labelledby={`${id}-title`}>
+  <div class="wrap">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <div class="content"><slot /></div>
+  </div>
+</section>
+
+<style lang="scss">
+  section {
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  }
+
+  .deep {
+    background: var(--deep);
+    color: var(--deep-ink);
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .content {
+    max-width: 42rem;
+    font-size: 1.1875rem;
+  }
+
+  @media (min-width: 56rem) {
+    .wrap {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      column-gap: 2rem;
+    }
+
+    h2 {
+      margin: 0;
+    }
+  }
+</style>

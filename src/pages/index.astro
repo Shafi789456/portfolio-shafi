@@ -1,0 +1,17 @@
+---
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import { sections } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base>
+  <Hero />
+  {
+    sections.map(({ id, title, placeholder }) => (
+      <Section id={id} title={title}>
+        <p>{placeholder}</p>
+      </Section>
+    ))
+  }
+</Base>
