@@ -1,6 +1,69 @@
 [
   {
+    "id": "ndc-centum",
+    "group": "academic",
+    "order": 1,
+    "title": { "en": "Centum 1 and Centum 2", "bn": "সেন্টাম ১ ও সেন্টাম ২" },
+    "detail": { "en": "41st and 47th place", "bn": "৪১তম ও ৪৭তম স্থান" },
+    "note": { "en": "Notre Dame College, Dhaka", "bn": "নটর ডেম কলেজ, ঢাকা" },
+    "date": "2023/2024"
+  },
+  {
+    "id": "ndc-attendance",
+    "group": "academic",
+    "order": 2,
+    "title": { "en": "Perfect attendance certificate", "bn": "শতভাগ উপস্থিতির সনদ" },
+    "note": { "en": "Notre Dame College, Dhaka", "bn": "নটর ডেম কলেজ, ঢাকা" }
+  },
+  {
+    "id": "class-10",
+    "group": "academic",
+    "order": 3,
+    "title": { "en": "1st position in class 10", "bn": "দশম শ্রেণিতে প্রথম স্থান" },
+    "detail": { "en": "Test, preparatory test and final model test", "bn": "টেস্ট, প্রিপারেটরি টেস্ট ও ফাইনাল মডেল টেস্ট" },
+    "note": { "en": "Rajuk Uttara Model College", "bn": "রাজউক উত্তরা মডেল কলেজ" },
+    "date": "2022"
+  },
+  {
+    "id": "class-3",
+    "group": "academic",
+    "order": 4,
+    "title": { "en": "1st position in class 3", "bn": "তৃতীয় শ্রেণিতে প্রথম স্থান" },
+    "note": { "en": "Kids Campus School", "bn": "কিডস ক্যাম্পাস স্কুল" },
+    "date": "2015"
+  },
+  {
+    "id": "best-performance-2015",
+    "group": "academic",
+    "order": 5,
+    "title": { "en": "Best class performance award", "bn": "সেরা ক্লাস পারফরম্যান্স পুরস্কার" },
+    "date": "2015-06-27"
+  },
+  {
+    "id": "attendance-2015",
+    "group": "academic",
+    "order": 6,
+    "title": { "en": "Perfect attendance", "bn": "শতভাগ উপস্থিতি" },
+    "date": "2015-06-27"
+  },
+  {
+    "id": "class-1",
+    "group": "academic",
+    "order": 7,
+    "title": { "en": "2nd position in class 1", "bn": "প্রথম শ্রেণিতে দ্বিতীয় স্থান" },
+    "note": { "en": "Kids Campus School", "bn": "কিডস ক্যাম্পাস স্কুল" },
+    "date": "2013-06-30"
+  },
+  {
+    "id": "ssmc-acting",
+    "group": "cultural",
+    "order": 1,
+    "title": { "en": "Acting, Sir Salimullah Medical College", "bn": "অভিনয়, স্যার সলিমুল্লাহ মেডিকেল কলেজ" },
+    "detail": { "en": "1st place", "bn": "প্রথম স্থান" }
+  },
+  {
     "id": "bdcho-2024",
+    "group": "olympiad",
     "order": 1,
     "title": { "en": "13th Bangladesh Chemistry Olympiad", "bn": "১৩তম বাংলাদেশ রসায়ন অলিম্পিয়াড" },
     "detail": { "en": "Reached the final round", "bn": "চূড়ান্ত পর্বে অংশগ্রহণ" },
@@ -8,6 +71,7 @@
   },
   {
     "id": "bdbo-2023-national",
+    "group": "olympiad",
     "order": 2,
     "title": { "en": "Bangladesh Biology Olympiad, national round", "bn": "বাংলাদেশ জীববিজ্ঞান অলিম্পিয়াড, জাতীয় পর্ব" },
     "detail": { "en": "2nd runner-up", "bn": "দ্বিতীয় রানার-আপ" },
@@ -15,6 +79,7 @@
   },
   {
     "id": "bdbo-2023-regional",
+    "group": "olympiad",
     "order": 3,
     "title": { "en": "Bangladesh Biology Olympiad, regional round", "bn": "বাংলাদেশ জীববিজ্ঞান অলিম্পিয়াড, আঞ্চলিক পর্ব" },
     "detail": { "en": "2nd runner-up", "bn": "দ্বিতীয় রানার-আপ" },
@@ -22,6 +87,7 @@
   },
   {
     "id": "bdmo-2023",
+    "group": "olympiad",
     "order": 4,
     "title": { "en": "Bangladesh Mathematical Olympiad", "bn": "বাংলাদেশ গণিত অলিম্পিয়াড" },
     "detail": { "en": "Reached the regional round", "bn": "আঞ্চলিক পর্বে অংশগ্রহণ" },
@@ -29,14 +95,9 @@
   },
   {
     "id": "bricm",
+    "group": "olympiad",
     "order": 5,
     "title": { "en": "BRICM Chemical Metrology Olympiad", "bn": "বিআরআইসিএম কেমিক্যাল মেট্রোলজি অলিম্পিয়াড" },
     "detail": { "en": "Took part in the first round", "bn": "প্রথম রাউন্ডে অংশগ্রহণ" }
-  },
-  {
-    "id": "ssmc-acting",
-    "order": 6,
-    "title": { "en": "Acting, Sir Salimullah Medical College", "bn": "অভিনয়, স্যার সলিমুল্লাহ মেডিকেল কলেজ" },
-    "detail": { "en": "1st place", "bn": "প্রথম স্থান" }
   }
 ]

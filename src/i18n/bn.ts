@@ -16,6 +16,13 @@ export const bn: Texts = {
     contact: 'যোগাযোগ'
   },
 
+  achievementGroups: {
+    academic: 'একাডেমিক',
+    cultural: 'সাংস্কৃতিক',
+    olympiad: 'অলিম্পিয়াড',
+    miscellaneous: 'অন্যান্য'
+  },
+
   skip: 'মূল অংশে যান',
   mainMenu: 'প্রধান মেনু',
   menu: 'মেনু',

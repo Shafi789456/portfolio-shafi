@@ -15,6 +15,13 @@ export const en = {
     contact: 'Contact'
   },
 
+  achievementGroups: {
+    academic: 'Academic',
+    cultural: 'Cultural',
+    olympiad: 'Olympiad',
+    miscellaneous: 'Miscellaneous'
+  },
+
   skip: 'Skip to content',
   mainMenu: 'Main',
   menu: 'Menu',
